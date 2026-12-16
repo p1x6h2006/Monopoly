@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a2a25">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27%23c4241c%27/%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%23f3c64e%27%20stroke-width%3D%272%27/%3E%3Cg%20transform%3D%27rotate%28-9%2032%2032%29%27%3E%3Crect%20x%3D%2712%27%20y%3D%2714%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%238a5a10%27/%3E%3Crect%20x%3D%2712%27%20y%3D%2711%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%23ffd45c%27/%3E%3Cpath%20fill%3D%27%23c4241c%27%20d%3D%27M32%2019l3%208.900h9.400l-7.600%205.500%202.900%208.900-7.700-5.500-7.700%205.500%202.900-8.900-7.600-5.500H29z%27/%3E%3Cg%20fill%3D%27%238a1a12%27%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27%23c4241c%27/%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%23f3c64e%27%20stroke-width%3D%272%27/%3E%3Cg%20transform%3D%27rotate%28-9%2032%2032%29%27%3E%3Crect%20x%3D%2712%27%20y%3D%2714%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%238a5a10%27/%3E%3Crect%20x%3D%2712%27%20y%3D%2711%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%23ffd45c%27/%3E%3Cpath%20fill%3D%27%23c4241c%27%20d%3D%27M32%2019l3%208.900h9.400l-7.600%205.500%202.900%208.900-7.700-5.500-7.700%205.500%202.900-8.900-7.600-5.500H29z%27/%3E%3Cg%20fill%3D%27%238a1a12%27%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <title>Cờ Tỷ Phú Việt Nam</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
@@ -34,15 +36,14 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
 .note{font-size:.78rem;color:#6a7a74;margin-top:14px}
 
-/* ===== BỐ CỤC GAME: --bs là cạnh bàn cờ, tự co theo màn hình ===== */
-#game{--bs:min(calc(100vw - 12px),calc(100vh - 12px));--bs:min(calc(100vw - 12px),calc(100dvh - 12px));display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px;min-height:100dvh}
-#board{width:var(--bs);height:var(--bs);flex:none;display:grid;grid-template:repeat(11,1fr)/repeat(11,1fr);gap:1px;background:#0b2f29;border:3px solid var(--gold);border-radius:10px;box-shadow:0 0 0 5px #0b2f29,0 24px 70px #000b;overflow:hidden;position:relative}
-#side{width:var(--bs);display:flex;flex-direction:column;gap:10px}
-@media (min-width:700px) and (min-aspect-ratio:11/10){
-  #game{--bs:min(calc(100vh - 16px),calc(100vw - 380px));--bs:min(calc(100dvh - 16px),calc(100vw - 380px));flex-direction:row;justify-content:center;align-items:flex-start;gap:16px;padding:8px}
-  #side{width:340px;height:var(--bs)}
-  #log{flex:1;height:auto!important;min-height:0}
-}
+/* ===== BỐ CỤC GAME: bàn cờ KHÔNG còn vuông cố định, --bw x --bh tự giãn theo màn hình ===== */
+:root{--H:100vh}
+@supports (height:100dvh){:root{--H:100dvh}}
+#game{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+  --bw:calc(100vw - 12px - var(--sal) - var(--sar));--bh:min(calc(var(--bw)*1.08),calc(var(--H) - 12px));--bs:var(--bh);
+  display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px var(--sar) 6px var(--sal);min-height:var(--H)}
+#board{width:var(--bw);height:var(--bh);flex:none;display:grid;grid-template:repeat(11,1fr)/repeat(11,1fr);gap:1px;background:#0b2f29;border:3px solid var(--gold);border-radius:10px;box-shadow:0 0 0 5px #0b2f29,0 24px 70px #000b;overflow:hidden;position:relative}
+#side{width:var(--bw);display:flex;flex-direction:column;gap:8px}
 
 /* ===== Ô CỜ ===== */
 .c{background:#f7f9f2;position:relative;display:flex;flex-direction:column;overflow:hidden;font-size:max(7px,calc(var(--bs)*.0165));line-height:1.12;text-align:center;padding:0 1px 2px;color:var(--ink);word-break:break-word;cursor:pointer}
@@ -99,6 +100,42 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 .pc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #log{height:170px;overflow:auto;background:#00000040;border:1px solid #ffffff1a;border-radius:12px;padding:8px 10px;font-size:13px;color:#e4f2ec}
 #log div{padding:2px 0;border-bottom:1px solid #ffffff14}
+
+/* ===== NÚT MŨI TÊN THÔNG BÁO (điện thoại) ===== */
+#logtog{display:flex;align-items:center;justify-content:center;gap:6px;align-self:flex-end;min-height:34px;padding:.25em .8em;font-size:13px;background:#ffffff1f;color:#fff;box-shadow:none;border:1px solid #ffffff33}
+#logtog .arr{display:inline-block;transition:transform .2s}
+#game.lo #logtog .arr{transform:rotate(180deg)}
+#logtog .dot{display:none;width:8px;height:8px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 0 2px #ffffff55}
+#logtog.new .dot{display:inline-block}
+#log{display:none}
+#game.lo #log{display:block}
+
+/* ===== MÁY TÍNH: giữ ô người chơi + thông báo, bàn cờ giãn kín phần còn lại ===== */
+@media (min-width:700px) and (min-height:601px) and (min-aspect-ratio:11/10){
+  #game{--aw:calc(100vw - 372px - var(--sal) - var(--sar));--ah:calc(var(--H) - 16px);
+    --bw:min(var(--aw),calc(var(--ah)*2.2));--bh:min(var(--ah),calc(var(--aw)*1.35));
+    flex-direction:row;justify-content:center;align-items:flex-start;gap:16px;padding:8px var(--sar) 8px var(--sal);min-height:0;height:var(--H);overflow:hidden}
+  #side{width:340px;height:var(--bh)}
+  #logtog{display:none!important}
+  #log{display:block!important;flex:1;height:auto;min-height:0}
+}
+
+/* ===== ĐIỆN THOẠI QUAY NGANG: bàn cờ rộng gần hết màn hình, cột người chơi thu hẹp ===== */
+@media (max-height:600px) and (orientation:landscape){
+  #game{--sw:128px;--bw:calc(100vw - var(--sw) - 14px - var(--sal) - var(--sar));--bh:calc(var(--H) - 8px);
+    flex-direction:row;justify-content:center;align-items:flex-start;gap:6px;padding:4px var(--sar) 4px var(--sal);min-height:0;height:var(--H);overflow:hidden}
+  #board{border-width:2px;border-radius:8px;box-shadow:0 0 0 3px #0b2f29,0 10px 30px #000b}
+  #side{width:var(--sw);height:var(--bh);gap:5px}
+  #pl{grid-template-columns:1fr;gap:4px;flex:1;min-height:0;overflow:auto;align-content:start}
+  .pc{padding:3px 6px;gap:5px;font-size:11px;line-height:1.2;border-radius:9px;border-width:2px}
+  .pc img,.pc .em{width:24px;height:24px;font-size:15px}
+  .pc .pawn{width:9px;height:12px;margin-right:3px}
+  #logtog{align-self:stretch;min-height:30px;font-size:12px;padding:.2em .5em}
+  #gleave{min-height:30px;padding:.2em .5em;font-size:12px}
+  #log{position:fixed;right:calc(var(--sw) + 14px + var(--sar));bottom:6px;width:min(320px,50vw);height:auto;max-height:calc(var(--H) - 16px);z-index:4;background:#06201bf5;border-color:#ffffff40;box-shadow:0 10px 30px #000a}
+  .nm{margin-top:1px}
+  .ic{margin-top:1px}
+}
 #profile,#online{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:6;overflow:auto}
 #profile .card{max-width:460px}
 #profile h1{font-size:1.6rem}
@@ -117,13 +154,14 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 .av.sm{width:30px;height:30px;font-size:17px;border-width:2px}
 #rid{letter-spacing:.12em;user-select:all}
 #over{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:5}
+#log b{font-weight:800;color:color-mix(in srgb,var(--p) 60%,#fff)}
 </style>
 </head>
 <body>
 
 <div id="login">
   <div class="card">
-    <h1>Cờ Tỷ Phú</h1>
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27%23c4241c%27/%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%23f3c64e%27%20stroke-width%3D%272%27/%3E%3Cg%20transform%3D%27rotate%28-9%2032%2032%29%27%3E%3Crect%20x%3D%2712%27%20y%3D%2714%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%238a5a10%27/%3E%3Crect%20x%3D%2712%27%20y%3D%2711%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%23ffd45c%27/%3E%3Cpath%20fill%3D%27%23c4241c%27%20d%3D%27M32%2019l3%208.900h9.400l-7.600%205.500%202.900%208.900-7.700-5.500-7.700%205.500%202.900-8.900-7.600-5.500H29z%27/%3E%3Cg%20fill%3D%27%238a1a12%27%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="84" height="84" style="display:block;margin:0 auto 8px"><h1>Cờ Tỷ Phú</h1>
     <p class="sub">Mua thành phố, thu tiền thuê, trở thành tỷ phú Việt Nam.</p>
     <div id="gbtn"></div>
     <button id="guest">Chơi với tư cách khách</button>
@@ -146,7 +184,7 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
     <div id="mid"><div id="dice"></div><div id="msg"></div><div id="acts"></div></div>
     <div id="tip">Chạm vào một ô để xem giá và tiền thuê</div>
   </div></div>
-  <aside id="side"><div id="pl"></div><div id="log"></div><button id="gleave" class="alt hide">🚪 Thoát phòng</button></aside>
+  <aside id="side"><div id="pl"></div><button id="logtog" type="button" aria-expanded="false" aria-controls="log"><span class="dot"></span><span class="lbl">🔔 Thông báo</span><span class="arr">▾</span></button><div id="log"></div><button id="gleave" class="alt hide">🚪 Thoát phòng</button></aside>
 </div>
 
 <div id="profile" class="hide"><div class="card">
@@ -421,7 +459,13 @@ function render(){sync();
     const av=p.pic?`<img src="${esc(p.pic)}" alt="" referrerpolicy="no-referrer" style="border:2px solid ${p.col}">`:`<span class="em" style="border:2px solid ${p.col}">${p.em}</span>`;
     return `<div class="pc ${i===G.t?'on':''} ${p.alive?'':'dead'}">${av}<div style="min-width:0"><b>${PAWN(p.col)}${esc(p.name)}</b>${p.money}tr · ${n} ô${p.jail>0?' · ⛓️':''}</div></div>`;}).join('');
 }
-function drawLog(){$('log').innerHTML=LOGS.map(t=>`<div>${esc(t)}</div>`).join('')}
+let _ls='';
+function colorNames(t){const ps=((typeof G!=='undefined'&&G&&G.P)||[]).slice().sort((a,b)=>b.name.length-a.name.length);const h=esc(t);if(!ps.length)return h;
+  const re=new RegExp('(?<![\\p{L}\\p{N}])('+ps.map(p=>esc(p.name).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','gu');
+  return h.replace(re,m=>`<b style="--p:${ps.find(p=>esc(p.name)===m).col}">${m}</b>`);}
+function drawLog(){$('log').innerHTML=LOGS.map(t=>`<div>${colorNames(t)}</div>`).join('');
+  const s=LOGS.length+'|'+(LOGS[0]||'');if(s!==_ls){_ls=s;if(LOGS.length&&!$('game').classList.contains('lo'))$('logtog').classList.add('new');}}
+$('logtog').onclick=()=>{const o=$('game').classList.toggle('lo');$('logtog').classList.remove('new');$('logtog').setAttribute('aria-expanded',o);};
 function log(t){LOGS.unshift(t);if(LOGS.length>40)LOGS.length=40;drawLog();}
 let AID=0;
 function ask(msg,btns,p){
