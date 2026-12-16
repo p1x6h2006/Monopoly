@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0a2a25">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27%23c4241c%27/%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%23f3c64e%27%20stroke-width%3D%272%27/%3E%3Cg%20transform%3D%27rotate%28-9%2032%2032%29%27%3E%3Crect%20x%3D%2712%27%20y%3D%2714%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%238a5a10%27/%3E%3Crect%20x%3D%2712%27%20y%3D%2711%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%23ffd45c%27/%3E%3Cpath%20fill%3D%27%23c4241c%27%20d%3D%27M32%2019l3%208.900h9.400l-7.600%205.500%202.900%208.900-7.700-5.500-7.700%205.500%202.900-8.900-7.600-5.500H29z%27/%3E%3Cg%20fill%3D%27%238a1a12%27%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27%23c4241c%27/%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%23f3c64e%27%20stroke-width%3D%272%27/%3E%3Cg%20transform%3D%27rotate%28-9%2032%2032%29%27%3E%3Crect%20x%3D%2712%27%20y%3D%2714%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%238a5a10%27/%3E%3Crect%20x%3D%2712%27%20y%3D%2711%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%23ffd45c%27/%3E%3Cpath%20fill%3D%27%23c4241c%27%20d%3D%27M32%2019l3%208.900h9.400l-7.600%205.500%202.900%208.900-7.700-5.500-7.700%205.500%202.900-8.900-7.600-5.500H29z%27/%3E%3Cg%20fill%3D%27%238a1a12%27%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Cờ Tỷ Phú Việt Nam</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
@@ -168,11 +170,17 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 #rid{letter-spacing:.12em;user-select:all}
 #over{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:5}
 #log b{font-weight:800;color:color-mix(in srgb,var(--p) 60%,#fff)}
+/* nút toàn màn hình: chỉ hiện trên thiết bị cảm ứng */
+.fs{display:none}
+@media (pointer:coarse){.fs{display:block}.fsl{position:fixed;top:8px;right:8px;z-index:2;font-size:12px}}
+@media (pointer:coarse) and (max-height:600px) and (orientation:landscape){#side .fs{grid-area:3/2;justify-self:end;min-height:30px;padding:.2em .6em;font-size:12px}}
+@media (display-mode:standalone),(display-mode:fullscreen) and (hover:none){.fs.ios{display:none}}
 </style>
 </head>
 <body>
 
 <div id="login">
+  <button type="button" class="fs fsl">⛶ Toàn màn hình</button>
   <div class="card">
     <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27%23c4241c%27/%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%23f3c64e%27%20stroke-width%3D%272%27/%3E%3Cg%20transform%3D%27rotate%28-9%2032%2032%29%27%3E%3Crect%20x%3D%2712%27%20y%3D%2714%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%238a5a10%27/%3E%3Crect%20x%3D%2712%27%20y%3D%2711%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%23ffd45c%27/%3E%3Cpath%20fill%3D%27%23c4241c%27%20d%3D%27M32%2019l3%208.900h9.400l-7.600%205.500%202.900%208.900-7.700-5.500-7.700%205.500%202.900-8.900-7.600-5.500H29z%27/%3E%3Cg%20fill%3D%27%238a1a12%27%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2718%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2744%27%20r%3D%272.6%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="84" height="84" style="display:block;margin:0 auto 8px"><h1>Cờ Tỷ Phú</h1>
     <p class="sub">Mua thành phố, thu tiền thuê, trở thành tỷ phú Việt Nam.</p>
@@ -197,7 +205,7 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
     <div id="mid"><div id="dice"></div><div id="msg"></div><div id="acts"></div></div>
     <div id="tip">Chạm vào một ô để xem giá và tiền thuê</div>
   </div></div>
-  <aside id="side"><div id="pl"></div><button id="logtog" type="button" aria-expanded="false" aria-controls="log"><span class="dot"></span><span class="lbl">🔔 Thông báo</span><span class="arr">▾</span></button><div id="log"></div><button id="gleave" class="alt">🚪 Thoát phòng</button></aside>
+  <aside id="side"><div id="pl"></div><button id="logtog" type="button" aria-expanded="false" aria-controls="log"><span class="dot"></span><span class="lbl">🔔 Thông báo</span><span class="arr">▾</span></button><div id="log"></div><button type="button" class="fs">⛶ Toàn màn hình</button><button id="gleave" class="alt">🚪 Thoát phòng</button></aside>
 </div>
 
 <div id="profile" class="hide"><div class="card">
@@ -389,6 +397,14 @@ function onRoom(d){
 $('stay').onclick=()=>{$('over').classList.add('hide');$('game').classList.add('hide');$('online').classList.remove('hide');
   $('menuV').classList.add('hide');$('roomV').classList.remove('hide');drawRoom(ROOM.data);};
 $('rleave').onclick=()=>leaveRoom();
+(()=>{const d=document,el=d.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen,bs=d.querySelectorAll('.fs'),cur=()=>d.fullscreenElement||d.webkitFullscreenElement;
+  if(navigator.standalone){bs.forEach(b=>b.remove());return;}
+  bs.forEach(b=>b.onclick=()=>{
+    if(cur()){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return;}
+    if(req){req.call(el);return;}
+    alert('iPhone không cho web tự mở toàn màn hình.\nBạn mở bằng Safari, bấm nút Chia sẻ, chọn "Thêm vào MH chính", rồi mở game từ biểu tượng đó.');});
+  const up=()=>bs.forEach(b=>b.textContent=cur()?'✕ Thu nhỏ':'⛶ Toàn màn hình');
+  d.addEventListener('fullscreenchange',up);d.addEventListener('webkitfullscreenchange',up);})();
 $('gleave').onclick=()=>{
   if(!confirm(ROOM?'Thoát phòng? Bạn sẽ bị tính là rời ván.':'Thoát ván đang chơi với máy?'))return;
   if(ROOM){leaveRoom();return;}
