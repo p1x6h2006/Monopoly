@@ -174,7 +174,8 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 #over{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:5}
 #log b{font-weight:800;color:color-mix(in srgb,var(--p) 60%,#fff)}
 /* nút toàn màn hình: chỉ hiện trên thiết bị cảm ứng */
-.fs{display:block}
+.fs{display:none}
+@media (pointer:coarse){.fs{display:block}}
 .fsl{position:fixed;top:8px;right:8px;z-index:2;font-size:12px}
 @media (max-height:600px) and (orientation:landscape){#side .fs{grid-area:3/1;justify-self:start;align-self:end;min-height:30px;padding:.2em .6em;font-size:11px;white-space:nowrap}}
 @media (display-mode:standalone),(display-mode:fullscreen) and (hover:none){.fs.ios{display:none}}
@@ -275,6 +276,35 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 #rules ul{margin:4px 0;padding-left:20px}
 #rules li{margin:2px 0}
 #rules .row{margin-top:12px;position:sticky;bottom:0}
+
+/* ===== ĐIỆN THOẠI: nút nhỏ, nằm dưới cùng; Luật chơi ở giữa Toàn màn hình và Thoát phòng ===== */
+.rb2{display:none}
+@media (max-height:600px) and (orientation:landscape){
+  #rbtn{display:none}
+  #side .rb2{display:block;grid-area:3/2;justify-self:center;align-self:end}
+  #side .fs{grid-area:3/1;justify-self:start;align-self:end}
+  #gleave{grid-area:3/3;justify-self:end;align-self:end;min-width:0}
+  #log{grid-area:1/3/3/4}
+  #side .fs,#side .rb2,#gleave{min-height:24px;padding:.15em .6em;font-size:10.5px;white-space:nowrap;border-radius:8px;box-shadow:0 1px 0 #7a5516}
+  #center{padding-bottom:34px}
+}
+@media (orientation:portrait){
+  #rbtn{display:none}
+  #side{display:grid;grid-template-columns:auto 1fr auto;gap:8px}
+  #pl,#log{grid-column:1/-1}
+  #side .rb2{display:block;justify-self:center}
+  #side .fs{justify-self:start}
+  #gleave{justify-self:end}
+  #side .fs,#side .rb2,#gleave{min-height:30px;padding:.2em .7em;font-size:12px;white-space:nowrap;border-radius:8px;box-shadow:0 1px 0 #7a5516}
+}
+
+/* ===== ĐIỆN THOẠI: nút hành động nhỏ lại để không che đồng hồ đếm giây ===== */
+@media (max-height:600px) and (orientation:landscape),(orientation:portrait){
+  #acts{min-height:0;gap:4px;max-height:none}
+  #acts button{min-height:24px;padding:.15em .65em;font-size:max(10px,calc(var(--bs)*.019));border-radius:8px;box-shadow:0 1px 0 #7a5516;line-height:1.2}
+  #msg{margin:1px 0 3px;font-size:max(9.5px,calc(var(--bs)*.018))}
+  #cd{font-size:max(10px,calc(var(--bs)*.02));line-height:1.1}
+}
 </style>
 </head>
 <body>
@@ -313,7 +343,7 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
     <div id="chat" class="hide"><button type="button" id="chead">💬 Chat</button><div id="cbody"><div id="clist"></div>
       <form id="cform" autocomplete="off"><input id="cin" maxlength="150" placeholder="Nhắn gì đó…"><button>Gửi</button></form></div></div>
   </div></div>
-  <aside id="side"><div id="pl"></div><div id="log"></div><button type="button" class="fs">⛶ Toàn màn hình</button><button id="gleave" class="alt">🚪 Thoát phòng</button></aside>
+  <aside id="side"><div id="pl"></div><div id="log"></div><button type="button" class="fs">⛶ Toàn màn hình</button><button type="button" id="rbtn2" class="rb2">📖 Luật chơi</button><button id="gleave" class="alt">🚪 Thoát phòng</button></aside>
 </div>
 
 <div id="profile" class="hide"><div class="card">
@@ -698,7 +728,9 @@ let chatN=0;
 if(matchMedia('(min-width:700px)').matches)$('chat').classList.add('open');
 function drawChat(list){list=(list||[]).slice(-50);$('chat').classList.remove('hide');
   const key=list.length?list[list.length-1].t:0;if(key===chatN)return;chatN=key;
-  $('clist').innerHTML=list.map(m=>`<div><b>${esc(String(m.n))}:</b> ${esc(String(m.x))}</div>`).join('');
+  const pl=(ROOM&&ROOM.data&&ROOM.data.players)||[];
+  $('clist').innerHTML=list.map(m=>{const i=pl.findIndex(p=>p.uid===m.u),c=COLS[i>=0?i:0];
+    return `<div><b style="color:${i>=0?`color-mix(in srgb,${c} 60%,#fff)`:'#fff'}">${esc(String(m.n))}:</b> ${esc(String(m.x))}</div>`;}).join('');
   $('clist').scrollTop=1e6;
   if(!$('chat').classList.contains('open')&&list.length)$('chead').textContent='💬 Chat 🔴';}
 $('chead').onclick=()=>{$('chat').classList.toggle('open');$('chead').textContent='💬 Chat';$('clist').scrollTop=1e6;};
@@ -1019,7 +1051,7 @@ async function play(){
 }
 
 // ====== LUẬT CHƠI ======
-$('rbtn').onclick=()=>{$('rules').classList.remove('hide');$('rules').querySelector('.rc').scrollTop=0;};
+$('rbtn').onclick=$('rbtn2').onclick=()=>{$('rules').classList.remove('hide');$('rules').querySelector('.rc').scrollTop=0;};
 $('rclose').onclick=()=>$('rules').classList.add('hide');
 $('rules').onclick=e=>{if(e.target===$('rules'))$('rules').classList.add('hide');};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('rules').classList.add('hide');});
