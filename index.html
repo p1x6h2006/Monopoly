@@ -977,7 +977,7 @@ function deed(i,ms){const s=S[i];if(!['p','rail','util'].includes(s[1]))return;
   showCv(`<h3 style="background:${s[4]||'#13211d'};color:${s[4]===YL||s[4]===LB?'#13211d':'#fff'}">${esc(s[0])}</h3><dl>${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`,ms);}
 function cardPop(t){
   const m=t.match(/bốc thẻ (Khí vận|Cơ hội): (.*)$/);
-  if(m){const k=m[1]==='Khí vận';return showCv(`<h3 style="background:${k?'#7fd3f7':'#f59a23'}">${m[1]}</h3><div class="big">${k?'🎁':'❓'}</div><p>${esc(m[2])}</p>`,3500);}
+  if(m)return; // thẻ Khí vận / Cơ hội chỉ lật bằng hiệu ứng bay lên, không hiện bảng
   if(/ mua /.test(t)){const i=S.findIndex(s=>t.includes(' '+s[0]+' (')||t.includes(' '+s[0]+' của '));if(i>=0)deed(i,2500);}
 }
 $('pl').onclick=e=>{const c=e.target.closest('.pc');if(!c)return;const i=[...$('pl').children].indexOf(c),p=G.P[i];
