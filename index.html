@@ -112,12 +112,19 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 
 /* ===== MÁY TÍNH: giữ ô người chơi + thông báo, bàn cờ giãn kín phần còn lại ===== */
 @media (min-width:700px) and (min-height:601px) and (min-aspect-ratio:11/10){
-  #game{--aw:calc(100vw - 372px - var(--sal) - var(--sar));--ah:calc(var(--H) - 16px);
-    --bw:min(var(--aw),calc(var(--ah)*2.2));--bh:min(var(--ah),calc(var(--aw)*1.35));
-    flex-direction:row;justify-content:center;align-items:flex-start;gap:16px;padding:8px var(--sar) 8px var(--sal);min-height:0;height:var(--H);overflow:hidden}
-  #side{width:340px;height:var(--bh)}
+  /* người chơi (trái) và thông báo (phải) nằm trong lòng bàn cờ */
+  #game{--aw:calc(100vw - 16px - var(--sal) - var(--sar));--ah:calc(var(--H) - 16px);
+    --bw:min(var(--aw),calc(var(--ah)*2.2));--bh:min(var(--ah),calc(var(--aw)*1.35));--cw:clamp(150px,calc(var(--bw)*.19),290px);
+    position:relative;justify-content:flex-start;padding:8px var(--sar) 8px var(--sal);min-height:0;height:var(--H);overflow:hidden}
+  #center{padding-left:calc(var(--cw) + 20px);padding-right:calc(var(--cw) + 20px)}
+  #side{position:absolute;z-index:3;pointer-events:none;top:calc(8px + var(--bh)/11 + 8px);height:calc(var(--bh)*9/11 - 16px);
+    left:calc(50% - var(--bw)*9/22 + 10px);width:calc(var(--bw)*9/11 - 20px);
+    display:grid;grid-template-columns:var(--cw) 1fr var(--cw);grid-template-rows:minmax(0,1fr) auto}
+  #side>*{pointer-events:auto}
+  #pl{grid-area:1/1/3/2;grid-template-columns:minmax(0,1fr);align-content:start;align-self:start;max-height:100%;overflow:auto}
+  #gleave{grid-area:2/2;justify-self:center;min-width:220px}
   #logtog{display:none!important}
-  #log{display:block!important;flex:1;height:auto;min-height:0}
+  #log{display:block!important;grid-area:1/3/3/4;height:auto;min-height:0}
 }
 
 /* ===== ĐIỆN THOẠI QUAY NGANG: bàn cờ rộng gần hết màn hình, cột người chơi thu hẹp ===== */
@@ -184,7 +191,7 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
     <div id="mid"><div id="dice"></div><div id="msg"></div><div id="acts"></div></div>
     <div id="tip">Chạm vào một ô để xem giá và tiền thuê</div>
   </div></div>
-  <aside id="side"><div id="pl"></div><button id="logtog" type="button" aria-expanded="false" aria-controls="log"><span class="dot"></span><span class="lbl">🔔 Thông báo</span><span class="arr">▾</span></button><div id="log"></div><button id="gleave" class="alt hide">🚪 Thoát phòng</button></aside>
+  <aside id="side"><div id="pl"></div><button id="logtog" type="button" aria-expanded="false" aria-controls="log"><span class="dot"></span><span class="lbl">🔔 Thông báo</span><span class="arr">▾</span></button><div id="log"></div><button id="gleave" class="alt">🚪 Thoát phòng</button></aside>
 </div>
 
 <div id="profile" class="hide"><div class="card">
@@ -245,7 +252,9 @@ const S=[
 ];
 const ICON={go:"🏁",rail:"🚆",util:"💡",ch:"❓",tax:"💸",jail:"⛓️",free:"🅿️",gj:"👮"};
 const COLS=["#e03a3a","#2457d6","#2f9e44","#f59a23"], BOTEM=["🤖","🦊","🐯"];
-const $=id=>document.getElementById(id), sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const $=id=>document.getElementById(id);
+let GEN=0; // tăng khi thoát ván với máy, để ván cũ dừng hẳn
+const sleep=ms=>{const g=GEN;return new Promise(r=>setTimeout(()=>{if(g===GEN)r()},ms))};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let G=null,user=null;
 
@@ -333,7 +342,7 @@ function drawRoom(d){$('rid').textContent=ROOM.id;
   $('rstart').classList.toggle('hide',!(ROOM.host&&d.state!=='playing'));$('rstart').disabled=d.players.length<2;
   $('rstart').textContent=d.state==='ended'?'▶ Ván mới':'▶ Bắt đầu ván';
   $('rmsg').textContent=ROOM.host?(d.players.length<2?'Cần ít nhất 2 người để bắt đầu.':'Sẵn sàng!'):'Đang chờ chủ phòng bắt đầu…';renderFriends();}
-function showGameUI(){['login','online','over'].forEach(i=>$(i).classList.add('hide'));$('game').classList.remove('hide');$('gleave').classList.toggle('hide',!ROOM);}
+function showGameUI(){['login','online','over'].forEach(i=>$(i).classList.add('hide'));$('game').classList.remove('hide');}
 const gameData=()=>({P:G.P.map(p=>({m:p.money,x:p.pos,j:p.jail,a:p.alive})),own:G.own,t:G.t});
 function sync(now){
   if(!ROOM||!ROOM.host||!G||!ROOM.data||ROOM.data.state!=='playing')return;
@@ -374,7 +383,10 @@ function onRoom(d){
 $('stay').onclick=()=>{$('over').classList.add('hide');$('game').classList.add('hide');$('online').classList.remove('hide');
   $('menuV').classList.add('hide');$('roomV').classList.remove('hide');drawRoom(ROOM.data);};
 $('rleave').onclick=()=>leaveRoom();
-$('gleave').onclick=()=>{if(confirm('Thoát phòng? Bạn sẽ bị tính là rời ván.'))leaveRoom();};
+$('gleave').onclick=()=>{
+  if(!confirm(ROOM?'Thoát phòng? Bạn sẽ bị tính là rời ván.':'Thoát ván đang chơi với máy?'))return;
+  if(ROOM){leaveRoom();return;}
+  GEN++;$('acts').innerHTML='';$('msg').textContent='';$('over').classList.add('hide');$('game').classList.add('hide');$('login').classList.remove('hide');setUser(user);};
 async function leaveRoom(){
   if(!ROOM)return;ROOM.leaving=true;const{ref,data}=ROOM,d=data||{players:[],state:'lobby'},rest=d.players.filter(p=>p.uid!==fb.uid);
   try{
