@@ -661,7 +661,7 @@ const FB_OK=!!window.firebase&&!FIREBASE_CONFIG.apiKey.startsWith('YOUR_');
 let fb={uid:null,db:null,friends:[],inv:[]},ROOM=null,WAIT=null,ASK=null,DICE=null,LOGS=[],stT=null,UNSUB=[];
 const FV=()=>firebase.firestore.FieldValue, note=t=>{$('onote').textContent=t};
 function updOnline(){$('goOnline').classList.toggle('hide',!(FB_OK&&fb.uid&&user&&!user.guest));}
-function myPlayer(){const e=eff(user);return{uid:fb.uid,name:e.name,pic:e.pic&&e.pic.length<400?e.pic:'',em:e.em};}
+function myPlayer(){const e=eff(user);return{uid:fb.uid,name:e.name,pic:e.pic&&e.pic.length<60000?e.pic:'',em:e.em};}
 function initFB(){
   if(!FB_OK)return;
   firebase.initializeApp(FIREBASE_CONFIG);fb.db=firebase.firestore();
@@ -685,7 +685,7 @@ function renderInv(){
   $('invites').querySelectorAll('button').forEach(b=>b.onclick=()=>{fb.db.collection('invites').doc(b.dataset.i).delete();joinRoom(b.dataset.r);});
 }
 $('goOnline').onclick=()=>{const e=eff(user);
-  fb.db.collection('users').doc(fb.uid).set({name:e.name,pic:e.pic&&e.pic.length<400?e.pic:'',em:e.em,code:fb.uid.slice(0,6).toUpperCase()},{merge:true});
+  fb.db.collection('users').doc(fb.uid).set({name:e.name,pic:e.pic&&e.pic.length<60000?e.pic:'',em:e.em,code:fb.uid.slice(0,6).toUpperCase()},{merge:true});
   note('');$('login').classList.add('hide');$('online').classList.remove('hide');renderFriends();};
 $('oclose').onclick=()=>{$('online').classList.add('hide');$('login').classList.remove('hide');};
 $('addf').onclick=async()=>{const c=$('fcode').value.trim().toUpperCase();if(!c)return;
