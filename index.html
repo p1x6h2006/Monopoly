@@ -1458,27 +1458,46 @@ async function busRide(idx,to,onArrive){
   if(ROOM&&ROOM.host&&onArrive){BUSFX={n:Date.now(),p:idx,to};sync(true);}
   RIDE.add(idx);render();snd('bus');
   const cw=A.offsetWidth,ch=A.offsetHeight,W=Math.round(Math.min(150,Math.max(44,Math.min(cw,ch)*1.9))),H=Math.round(W*.54);
-  const ax=A.offsetLeft+cw/2,ay=A.offsetTop+ch/2,dx=B.offsetLeft+B.offsetWidth/2-ax,dy=B.offsetTop+B.offsetHeight/2-ay;
-  const ang=Math.atan2(dy,dx)*180/Math.PI,flip=Math.abs(ang)>90?-1:1,rot=flip<0?ang-180*Math.sign(ang):ang;
+  // Lộ trình: chạy dọc các ô của bàn cờ theo đường ngắn nhất, từ Bến xe tới ô đích
+  const dir=((to-20+40)%40)<=20?1:-1; // chọn chiều đi ngắn nhất
+  const ids=[20];for(let k=20;k!==to;){k=(k+dir+40)%40;ids.push(k);}
+  let pts=ids.map(k=>{const c=cells[k];return{x:c.offsetLeft+c.offsetWidth/2,y:c.offsetTop+c.offsetHeight/2};});
+  if(reduce)pts=[pts[0],pts[pts.length-1]];
+  const ax=pts[0].x,ay=pts[0].y;
   const el=document.createElement('div');el.className='busfx';
   el.style.cssText=`left:${ax}px;top:${ay}px;width:${W}px;height:${H}px;--pw:${W*.2}px`;
-  el.innerHTML=`<div class="bbody">${BUS_SVG}</div><div class="bpass" style="transform:translate(-50%,-50%) scale(${flip},1) rotate(${-rot}deg)">${TOKEN(pl,false)}</div>`;
+  el.innerHTML=`<div class="bbody">${BUS_SVG}</div><div class="bpass">${TOKEN(pl,false)}</div>`;
   board.appendChild(el);
-  const T=(x,y,k)=>`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) rotate(${rot}deg) scale(${flip*k},${k})`;
-  const dist=Math.hypot(dx,dy),pop=reduce?1:330,D=reduce?1:Math.round(Math.min(2300,Math.max(1100,800+dist/cw*95))),out=reduce?200:420;
-  const a1=el.animate([
-    {transform:T(0,0,.2),opacity:0,offset:0,easing:'cubic-bezier(.3,1.5,.5,1)'},
-    {transform:T(0,0,1),opacity:1,offset:pop/(pop+D),easing:'cubic-bezier(.5,0,.3,1)'},
-    {transform:T(dx,dy,1),opacity:1,offset:1}],{duration:pop+D,fill:'forwards'});
-  const ut=reduce?0:setInterval(()=>{const t=a1.currentTime||0;if(t<pop||t>pop+D-80)return;
-    const r=el.getBoundingClientRect(),br=board.getBoundingClientRect(),n=dist||1,
+  const pass=el.querySelector('.bpass');
+  // hướng xe: phải, trái (lật ngang để xe không bị ngược), xuống, lên
+  const ORI=(dx,dy)=>Math.abs(dx)>=Math.abs(dy)?(dx>=0?{rot:0,flip:1}:{rot:0,flip:-1}):(dy>=0?{rot:90,flip:1}:{rot:-90,flip:1});
+  const T=(x,y,o,k)=>`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) rotate(${o.rot}deg) scale(${o.flip*k},${k})`;
+  const TP=o=>`translate(-50%,-50%) scale(${o.flip},1) rotate(${-o.rot}deg)`;
+  const first=ORI(pts[1].x-pts[0].x,pts[1].y-pts[0].y);
+  const CELL_MS=reduce?0:360; // chậm hơn trước: ~0,36 giây mỗi ô
+  const pop=reduce?1:350,TURN=reduce?0:160,out=reduce?200:450;
+  const tl=[{t:0,x:ax,y:ay,o:first,k:.2,op:0,ease:'cubic-bezier(.3,1.5,.5,1)'},{t:pop,x:ax,y:ay,o:first,k:1,op:1}];
+  const segs=[];let t=pop,o=first;
+  for(let i=1;i<pts.length;i++){
+    const dx=pts[i].x-pts[i-1].x,dy=pts[i].y-pts[i-1].y,no=ORI(dx,dy);
+    if(i>1&&(no.rot!==o.rot||no.flip!==o.flip)&&TURN){t+=TURN;tl.push({t,x:pts[i-1].x,y:pts[i-1].y,o:no,k:1,op:1});}
+    o=no;const d=reduce?200:CELL_MS*Math.max(.6,Math.min(1.6,Math.hypot(dx,dy)/Math.max(1,Math.min(cw,ch)*1.1)));
+    const n=Math.hypot(dx,dy)||1;segs.push({t0:t,t1:t+d,ux:dx/n,uy:dy/n});
+    t+=d;tl.push({t,x:pts[i].x,y:pts[i].y,o,k:1,op:1});}
+  const total=t,last=pts[pts.length-1],lo=o;
+  const a1=el.animate(tl.map(f=>({transform:T(f.x-ax,f.y-ay,f.o,f.k),opacity:f.op,offset:f.t/total,...(f.ease?{easing:f.ease}:{})})),{duration:total,fill:'forwards'});
+  pass.animate(tl.map(f=>({transform:TP(f.o),offset:f.t/total})),{duration:total,fill:'forwards'});
+  const ut=reduce?0:setInterval(()=>{const c=a1.currentTime||0;if(c<pop||c>total-80)return;
+    const s=segs.find(q=>c>=q.t0&&c<=q.t1);if(!s)return;
+    const r=el.getBoundingClientRect(),br=board.getBoundingClientRect(),
       cx=r.left+r.width/2-br.left-board.clientLeft,cy=r.top+r.height/2-br.top-board.clientTop;
-    busPuff(cx-dx/n*W*.42,cy-dy/n*W*.42,W*.2,-dx/n*W*.25,-dy/n*W*.25-W*.1,520);},90);
+    busPuff(cx-s.ux*W*.42,cy-s.uy*W*.42,W*.2,-s.ux*W*.25,-s.uy*W*.25-W*.1,520);},110);
   await new Promise(r=>{a1.onfinish=r;a1.oncancel=r;});clearInterval(ut);
   if(g!==GEN){el.remove();RIDE.clear();return;}
   snd('park');arrive();
-  if(!reduce)for(let k=0;k<8;k++){const t=k/8*6.283;busPuff(ax+dx,ay+dy,W*.22,Math.cos(t)*W*.7,Math.sin(t)*W*.5,560);}
-  el.animate([{transform:T(dx,dy,1),opacity:1},{transform:T(dx,dy,1.25),opacity:.9,offset:.3},{transform:T(dx,dy,.1),opacity:0}],
+  const ex=last.x-ax,ey=last.y-ay;
+  if(!reduce)for(let k=0;k<8;k++){const q=k/8*6.283;busPuff(last.x,last.y,W*.22,Math.cos(q)*W*.7,Math.sin(q)*W*.5,560);}
+  el.animate([{transform:T(ex,ey,lo,1),opacity:1},{transform:T(ex,ey,lo,1.25),opacity:.9,offset:.3},{transform:T(ex,ey,lo,.1),opacity:0}],
     {duration:out,easing:'ease-in',fill:'forwards'}).onfinish=()=>el.remove();
   await new Promise(r=>setTimeout(r,220));
 }
