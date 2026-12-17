@@ -314,6 +314,7 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 #rules h2{margin:0 0 6px;color:var(--lac);font-size:1.4rem;text-align:center}
 #rules h4{margin:14px 0 4px;font-size:1rem;color:var(--jade2);border-bottom:2px solid #e3dcc2;padding-bottom:2px}
 #rules ul{margin:4px 0;padding-left:20px}
+#rules h3{margin:18px 0 2px;padding:5px 10px;background:var(--jade2);color:#fff;border-radius:8px;font-size:.95rem;letter-spacing:.02em}
 #rules li{margin:2px 0}
 #rules .row{margin-top:12px;position:sticky;bottom:0}
 
@@ -430,58 +431,90 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 
 <div id="rules" class="hide"><div class="rc">
   <h2>📖 Luật chơi Cờ Tỷ Phú</h2>
-  <p style="margin:0;text-align:center">Người cuối cùng còn lại chưa phá sản sẽ là <b>tỷ phú</b> và chiến thắng. Chơi từ 2 đến 4 người.</p>
-  <h4>🎲 Lượt chơi</h4>
+  <p style="margin:0;text-align:center">Người cuối cùng chưa phá sản là <b>tỷ phú</b> và chiến thắng. Chơi 2 đến 4 người (bạn cùng 1 đến 3 máy, hoặc chơi online). Mỗi người bắt đầu với <b>$1500</b>, quân cờ đi theo chiều kim đồng hồ.</p>
+
+  <h3>PHẦN 1. LUẬT CƠ BẢN</h3>
+  <h4>🎲 Một lượt chơi</h4>
   <ul>
-    <li>Đầu ván, mỗi người tung 2 xúc xắc, ai cao nhất đi trước.</li>
-    <li>Bấm <b>Tung xúc xắc</b>, quân cờ đi theo tổng hai xúc xắc, theo chiều kim đồng hồ. Mỗi lượt có <b>60 giây</b>, quá giờ sẽ mất lượt.</li>
-    <li>Tung được <b>đôi</b> (hai mặt giống nhau) thì được tung thêm. Tung đôi <b>3 lần liên tiếp</b> sẽ bị vào tù.</li>
-    <li>Mỗi lần đi qua hoặc dừng ở ô <b>XUẤT PHÁT</b> nhận <b>$200</b>.</li>
-    <li>Xây nhà, bán nhà, thế chấp, chuộc đất: bấm <b>🏗️ Tài sản</b> bất cứ lúc nào, kể cả lượt người khác. Giao dịch thì dùng menu <b>Xây nhà / Thế chấp</b> ở lượt của bạn. Mọi câu hỏi đều có <b>60 giây</b> để trả lời.</li>
-    <li>Mỗi người bắt đầu với $1500.</li>
+    <li>Đầu ván, mỗi người tung 2 xúc xắc, ai cao nhất đi trước (hòa thì chọn ngẫu nhiên).</li>
+    <li>Đến lượt, bấm <b>Tung xúc xắc</b>. Quân cờ đi theo tổng hai xúc xắc.</li>
+    <li>Tung được <b>đôi</b> (hai mặt giống nhau) thì tung thêm. Đôi <b>3 lần liên tiếp</b> thì vào tù.</li>
+    <li>Đi qua hoặc dừng ở ô <b>XUẤT PHÁT</b>: nhận <b>$200</b>.</li>
   </ul>
   <h4>🏙️ Mua đất và tiền thuê</h4>
   <ul>
-    <li>Dừng ở ô thành phố chưa có chủ, bạn có thể <b>mua</b> nếu đủ tiền. Dừng ở đất người khác thì phải <b>trả tiền thuê</b> cho chủ đất.</li>
-    <li>Sở hữu <b>đủ nhóm màu</b>: tiền thuê đất trống <b>gấp đôi</b>, và được phép xây nhà.</li>
-    <li><b>Ga tàu</b>: thuê $25 / $50 / $100 / $200 tùy chủ đang có 1 đến 4 ga. <b>Điện lực / Nước sạch</b>: thuê 4 × số xúc xắc (10 × nếu chủ có cả hai).</li>
-    <li><b>Đấu giá</b>: nếu bạn bỏ qua (hoặc không đủ tiền) thì ô đó được đưa ra đấu giá cho tất cả người chơi, giá khởi điểm $1, mỗi lượt trả thêm +$1, +$5, +$10, +$50 hoặc +$100. Người trả cao nhất mua được.</li>
-  <li><b>Giao dịch</b>: trong menu Xây nhà / Thế chấp, bạn có thể đổi đất, tiền và thẻ Ra tù với người chơi khác. Ô có nhà phải bán hết nhà trong nhóm mới đổi được; ô đang thế chấp khi nhận phải trả ngay 10%.</li>
+    <li>Dừng ở ô đất chưa có chủ (thành phố, ga tàu, điện lực, nước sạch): <b>mua</b> nếu đủ tiền. Bỏ qua hoặc không đủ tiền thì ô đó được <b>đấu giá</b>.</li>
+    <li>Dừng ở đất người khác: <b>trả tiền thuê</b> cho chủ. Đất đang thế chấp thì không phải trả.</li>
+    <li><b>Thành phố:</b> thuê theo bảng riêng từng ô (bấm vào ô để xem). Chủ có <b>đủ nhóm màu</b> thì đất trống thuê gấp đôi.</li>
+    <li><b>Ga tàu:</b> thuê $25 / $50 / $100 / $200 tùy chủ có 1 đến 4 ga.</li>
+    <li><b>Điện lực, Nước sạch:</b> thuê 4 × số xúc xắc, hoặc 10 × nếu chủ có cả hai.</li>
+    <li>Ô <b>Thuế</b>: nộp $200 (thuế thu nhập) hoặc $100 (thuế xa xỉ). Ô <b>Bãi đỗ xe</b>: nghỉ chân, không mất gì. Ô <b>Thăm tù</b>: chỉ ghé qua. Ô <b>Khí vận</b> và <b>Cơ hội</b>: bốc thẻ.</li>
   </ul>
   <h4>🏠 Xây nhà</h4>
   <ul>
-    <li>Cần sở hữu <b>cả nhóm màu</b>, không ô nào đang thế chấp, và phải <b>xây đều</b> giữa các ô trong nhóm.</li>
-    <li>Mỗi ô lên tối đa 5 cấp: 1 đến 4 nhà, cấp 5 là <b>khách sạn 🏨</b>. Giá xây mỗi cấp theo nhóm màu: $50 (nâu, xanh nhạt), $100 (hồng, cam), $150 (đỏ, vàng), $200 (xanh lá, xanh dương).</li>
-    <li>Tiền thuê theo bảng riêng của từng ô (bấm vào ô để xem), ví dụ Hà Nội: $50 / $200 / $600 / $1400 / $1700 / $2000.</li>
-    <li>Bán 1 cấp nhà sẽ nhận lại một nửa chi phí xây.</li>
-    <li>Ngân hàng chỉ có <b>32 nhà</b> và <b>12 khách sạn</b>, hết thì không xây thêm được.</li>
+    <li>Cần sở hữu <b>cả nhóm màu</b>, không ô nào trong nhóm đang thế chấp, và phải <b>xây đều</b> giữa các ô.</li>
+    <li>Mỗi ô tối đa 5 cấp: 1 đến 4 nhà, cấp 5 là <b>khách sạn 🏨</b>. Giá xây mỗi cấp: $50 (nâu, xanh nhạt), $100 (hồng, cam), $150 (đỏ, vàng), $200 (xanh lá, xanh dương).</li>
+    <li>Ví dụ tiền thuê Hà Nội: đất trống $50, 1 nhà $200, 2 nhà $600, 3 nhà $1400, 4 nhà $1700, khách sạn $2000.</li>
+    <li>Bán 1 cấp nhà nhận lại <b>một nửa</b> giá xây, và cũng phải bán đều.</li>
+    <li>Ngân hàng chỉ có <b>32 nhà</b> và <b>12 khách sạn</b>. Hết thì không xây thêm được.</li>
   </ul>
   <h4>🏦 Thế chấp</h4>
   <ul>
-    <li>Thế chấp một ô để nhận <b>một nửa giá đất</b>. Ô đang thế chấp <b>không thu tiền thuê</b>.</li>
-    <li>Chuộc lại tốn giá thế chấp cộng thêm 10%. Muốn thế chấp phải bán hết nhà trong cả nhóm màu.</li>
-  </ul>
-  <h4>❓ Thẻ may rủi và ô đặc biệt</h4>
-  <ul>
-    <li>Ô <b>Khí vận</b> và <b>Cơ hội</b>: bốc thẻ có thể được tiền, mất tiền, bị đẩy đến ô khác hoặc vào tù.</li>
-    <li>Ô <b>Thuế</b>: nộp $200 (thuế thu nhập) hoặc $100 (thuế xa xỉ).</li>
-    <li>Ô <b>Bãi đỗ xe</b>: nghỉ chân, không mất gì. Ô <b>Thăm tù</b>: chỉ ghé qua.</li>
+    <li>Thế chấp một ô để nhận <b>một nửa giá đất</b>. Ô đang thế chấp không thu tiền thuê. Ga tàu, điện, nước cũng thế chấp được.</li>
+    <li>Muốn thế chấp phải bán hết nhà trong cả nhóm màu.</li>
+    <li>Chuộc lại tốn giá thế chấp cộng <b>10%</b>.</li>
   </ul>
   <h4>⛓️ Nhà tù</h4>
   <ul>
-    <li>Vào tù khi dừng ở ô <b>Vào tù</b>, bốc thẻ vào tù hoặc tung đôi 3 lần.</li>
-    <li>Ở tù tối đa <b>3 lượt</b>. Tung được đôi sẽ ra tù và đi ngay. Bạn cũng có thể <b>nộp $50</b> trước khi tung để ra tù. Hết 3 lượt mà không ra thì phải nộp $50 rồi đi theo số vừa tung. Vào tù là hết lượt, kể cả khi tung đôi.</li>
-    <li>Có thẻ <b>Ra tù miễn phí</b> thì dùng để ra ngay.</li>
+    <li>Vào tù khi dừng ở ô <b>Vào tù</b>, bốc thẻ vào tù, hoặc tung đôi 3 lần. Vào tù là hết lượt (kể cả khi vừa tung đôi) và không nhận $200.</li>
+    <li>Ra tù bằng một trong các cách: tung được <b>đôi</b> (ra và đi ngay), <b>nộp $50</b> trước khi tung, dùng thẻ <b>Ra tù miễn phí</b>, hoặc ở hết <b>3 lượt</b> (khi đó phải nộp $50 rồi đi theo số vừa tung).</li>
   </ul>
   <h4>💥 Phá sản</h4>
   <ul>
-    <li>Khi thiếu tiền, bạn tự chọn bán nhà hoặc thế chấp đất để trả nợ (máy tự xử lý cho bot). Không còn gì để bán thì phá sản.</li>
-    <li>Vẫn không đủ thì bạn <b>phá sản</b> và bị loại. Nhà bị bán lại cho ngân hàng (nửa giá) và tiền đó trao cho chủ nợ, đất còn lại chuyển cho chủ nợ (đất đang thế chấp thì chủ nợ trả ngay 10%). Nếu nợ thuế hay phạt thì ngân hàng đem đất ra đấu giá.</li>
+    <li>Thiếu tiền thì bạn tự chọn bán nhà hoặc thế chấp đất để trả nợ. Hết cách (hoặc tự tuyên bố) thì bạn <b>phá sản</b> và bị loại.</li>
+    <li><b>Nợ người chơi khác:</b> nhà bị bán lại cho ngân hàng nửa giá và tiền đó trao cho chủ nợ. Đất và thẻ Ra tù chuyển cho chủ nợ. Đất đang thế chấp thì chủ nợ phải trả ngay 10%.</li>
+    <li><b>Nợ ngân hàng</b> (thuế, tiền phạt, thẻ): đất được đem ra đấu giá.</li>
   </ul>
+
+  <h3>PHẦN 2. LƯU Ý QUAN TRỌNG</h3>
+  <h4>⏱️ Thời gian</h4>
+  <ul>
+    <li>Mỗi lượt và mỗi câu hỏi có <b>60 giây</b>. Không tung kịp thì <b>mất lượt</b>. Chơi online mà vắng mặt <b>3 lượt liên tiếp</b> thì bị loại.</li>
+    <li>Câu hỏi khác mà hết giờ thì game tự chọn phương án mặc định, thường là bỏ qua hoặc từ chối.</li>
+  </ul>
+  <h4>🏗️ Quản lý tài sản</h4>
+  <ul>
+    <li>Bấm <b>🏗️ Tài sản</b> bất cứ lúc nào, kể cả lượt người khác hoặc khi đang ở tù, để xây, bán nhà, thế chấp, chuộc đất.</li>
+    <li>Không thấy nút <b>Xây</b>? Có thể do: chưa đủ nhóm màu, có ô đang thế chấp, chưa xây đều, thiếu tiền, hoặc ngân hàng hết nhà.</li>
+    <li>Không thấy nút <b>Thế chấp</b>? Nhóm màu đó còn nhà, hãy bán hết nhà trước.</li>
+  </ul>
+  <h4>🤝 Giao dịch</h4>
+  <ul>
+    <li>Chỉ làm được ở <b>lượt của bạn</b>: bấm <b>Xây nhà / Thế chấp</b> rồi chọn <b>Giao dịch</b>.</li>
+    <li>Đổi được đất, tiền và thẻ Ra tù. Người kia phải <b>đồng ý</b> (máy tự quyết theo giá trị).</li>
+    <li>Ô có nhà thì phải bán hết nhà trong nhóm mới đổi được. Ô đang thế chấp thì người nhận phải trả ngay 10%.</li>
+  </ul>
+  <h4>🔨 Đấu giá</h4>
+  <ul>
+    <li>Giá khởi điểm $1. Theo vòng, mỗi người trả thêm +$1, +$5, +$10, +$50, +$100 hoặc bấm <b>Bỏ</b>.</li>
+    <li>Ai bỏ hoặc không đủ tiền thì bị loại khỏi cuộc đấu giá. Còn một người thì người đó mua với giá đã trả. Không ai trả giá thì ô vẫn chưa có chủ.</li>
+  </ul>
+  <h4>❓ Thẻ Khí vận và Cơ hội</h4>
+  <ul>
+    <li>Thẻ đưa bạn sang ô khác mà đi qua XUẤT PHÁT thì vẫn nhận $200 (trừ thẻ vào tù). Sau đó bạn xử lý ô mới như bình thường.</li>
+    <li>Thẻ <b>Ra tù miễn phí</b>: giữ lại dùng sau, và đem giao dịch được. Thẻ này được hỏi <b>sau khi tung</b> xúc xắc, rồi quân cờ đi theo số vừa tung.</li>
+    <li>Thẻ "đi tới ga gần nhất": trả gấp đôi tiền thuê nếu ga có chủ. Thẻ "đi tới điện hoặc nước": trả 10 × số xúc xắc tung lại.</li>
+    <li>Thẻ sửa nhà: trả tiền theo số nhà và khách sạn bạn đang có.</li>
+  </ul>
+  <h4>🌐 Chơi online</h4>
+  <ul>
+    <li>Thoát phòng giữa ván thì tính là phá sản. Chủ phòng thoát thì phòng đóng.</li>
+    <li>Có khung chat để trò chuyện với bạn bè trong phòng.</li>
+  </ul>
+
   <h4>💡 Mẹo</h4>
   <ul>
     <li>Bấm vào một ô trên bàn cờ để xem giá, tiền thuê và chủ sở hữu. Bấm vào khung người chơi để xem sổ đỏ của họ.</li>
-    <li>Chơi online có khung chat để trò chuyện với bạn bè trong phòng.</li>
   </ul>
   <div class="row"><button type="button" id="rclose">Đã hiểu</button></div>
 </div></div>
