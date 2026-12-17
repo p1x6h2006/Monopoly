@@ -352,7 +352,9 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 .nm .sh{display:none}
 @media (max-height:600px) and (orientation:landscape),(orientation:portrait){#center.many #head,#center.many #tip,#center.many #dice{display:none}#center.many #acts{max-height:calc(var(--bs)*.55)}}
 @media (orientation:portrait) and (max-width:600px){.c{font-size:max(8px,calc(var(--bs)*.0195))}.nm .l{display:none}.nm .sh{display:inline}.c.t-go .ic,.c.t-jail .ic,.c.t-free .ic,.c.t-gj .ic{font-size:1.35em}}
-.money{display:none!important}#btns{flex-wrap:wrap}.tc .mb{min-height:26px;padding:.1em .5em;font-size:11px;margin:1px}
+#btns{flex-wrap:wrap}.tc .mb{min-height:26px;padding:.1em .5em;font-size:11px;margin:1px}
+button.b-mg,.mb[data-a="m"]{background:linear-gradient(#d9534f,#a82f2b);color:#fff;box-shadow:0 2px 0 #6e1a17}
+button.b-un,.mb[data-a="r"]{background:linear-gradient(#3d8fe0,#1f63b0);color:#fff;box-shadow:0 2px 0 #133f73}
 </style>
 </head>
 <body>
@@ -551,7 +553,7 @@ let G=null,user=null;
 
 // ====== TIỀN KHỞI ĐIỂM ($1500 - $3000) ======
 const SM_MIN=1500,SM_MAX=3000;
-const clampSM=()=>1500;
+const clampSM=v=>Math.min(SM_MAX,Math.max(SM_MIN,Math.round((+v||SM_MIN)/100)*100));
 
 // ====== ÂM THANH (tổng hợp bằng WebAudio, không cần file ngoài) ======
 const SND=(()=>{
@@ -982,7 +984,7 @@ function ask0(msg,btns,p){
 }
 function localAsk(msg,btns){snd(/^Lượt của/.test(msg)?'turn':'ask');$('dice').classList.toggle('ready',/^Lượt của/.test(msg));
   $('msg').textContent=msg;const a=$('acts');a.innerHTML='';$('center').classList.toggle('many',btns.length>4);
-  return new Promise(res=>btns.forEach((t,i)=>{const e=document.createElement('button');e.textContent=t;
+  return new Promise(res=>btns.forEach((t,i)=>{const e=document.createElement('button');e.textContent=t;if(/^Thế chấp /.test(t))e.className='b-mg';else if(/^Chuộc /.test(t))e.className='b-un';
     e.onclick=()=>{a.innerHTML='';$('dice').classList.remove('ready');res(i)};a.appendChild(e);if(i===0)e.focus();}));
 }
 
