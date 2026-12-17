@@ -523,7 +523,7 @@ button.b-un,.mb[data-a="r"]{background:linear-gradient(#3d8fe0,#1f63b0);color:#f
   <ul>
     <li>Ở lượt của bạn, bấm <b>Xây nhà / Thế chấp</b> rồi chọn <b>🏷️ Rao bán</b> một ô của bạn và chọn giá. Ô có nhà thì nhà đi kèm ô cho người mua. Ô hiện biểu tượng 🏷️.</li>
     <li>Đến đầu lượt của từng người chơi khác, họ được hỏi <b>mua hay bỏ qua</b> (máy tự quyết theo giá trị). Ai mua trước thì được, tiền chuyển cho chủ đất.</li>
-    <li>Qua <b>một vòng</b> (đến đầu lượt kế tiếp của bạn) mà không ai mua thì tin rao bán tự biến mất. Bạn cũng có thể <b>❌ Hủy rao bán</b> bất cứ lúc nào trong lượt của mình.</li>
+    <li>Tin rao bán <b>không có thời hạn</b>: cứ treo cho đến khi có người mua. Bạn có thể <b>❌ Hủy rao bán</b> bất cứ lúc nào trong lượt của mình.</li>
     <li>Ô đang thế chấp mà bị mua thì người mua phải trả ngay 10%. Đất đổi chủ (giao dịch, phá sản) thì tin rao bán mất hiệu lực.</li>
   </ul>
   <h4>🔨 Đấu giá</h4>
@@ -1247,7 +1247,7 @@ async function offerSales(p){const me=G.P.indexOf(p);
     else buy=(await ask(`🏷️ ${G.P[l.s].name} rao bán ${S[i][0]}${G.lv[i]?` (kèm ${lvName(G.lv[i])})`:''} giá $${l.pr}. Bạn có mua không?`,[`Mua $${l.pr}`,'Bỏ qua'],p,1))===0;
     if(buy&&saleOf(i))buySale(p,i);}}
 function expireSales(p){const pi=G.P.indexOf(p);if(!G.sl)return;
-  G.sl.forEach((l,i)=>{if(l&&l.s===pi&&l.n>=1){G.sl[i]=0;if(G.own[i]===pi)log(`🏷️ ${S[i][0]} hết hạn rao bán, không ai mua`);}});}
+  /* rao bán vĩnh viễn: không tự hết hạn, chỉ mất khi chủ hủy, có người mua hoặc đất đổi chủ */}
 function markSales(p){const pi=G.P.indexOf(p);if(G.sl)G.sl.forEach(l=>{if(l&&l.s===pi)l.n=1;});}
 async function bank(p){
   while(true){
