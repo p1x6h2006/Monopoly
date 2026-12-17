@@ -83,6 +83,20 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 .pc .pawn{width:12px;height:16px;display:inline-block;vertical-align:-3px;margin-right:5px;filter:none}
 @media (prefers-reduced-motion:reduce){.pawn.on,.pin.on{animation:none}}
 
+/* ===== BẾN XE: bấm thẳng vào ô để chọn + xe chở đi ===== */
+@keyframes busOpt{0%,100%{outline-color:#ffd45c}50%{outline-color:#fff}}
+#board.bus-mode .c.bus-opt{cursor:pointer;outline:2px dashed #ffd45c;outline-offset:-2px;animation:busOpt .9s ease-in-out infinite}
+#board.bus-mode .c.bus-opt:hover{outline-style:solid;outline-width:3px}
+.busfx{position:absolute;z-index:12;pointer-events:none;will-change:transform,opacity}
+.busfx .bbody{width:100%;height:100%;transform-origin:50% 100%;animation:busBob .24s ease-in-out infinite alternate}
+.busfx svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 3px 3px #0008)}
+.busfx .bw{transform-box:fill-box;transform-origin:center;animation:busSpin .4s linear infinite}
+.busfx .bpass{position:absolute;left:50%;top:40%;z-index:2;display:flex;align-items:flex-end;justify-content:center}
+@keyframes busBob{from{transform:translateY(0) rotate(-.7deg)}to{transform:translateY(-3%) rotate(.7deg)}}
+@keyframes busSpin{to{transform:rotate(360deg)}}
+.bpuff{position:absolute;z-index:11;border-radius:50%;pointer-events:none;background:#fff}
+@media (prefers-reduced-motion:reduce){.busfx .bbody,.busfx .bw{animation:none}}
+
 /* ===== GIỮA BÀN CỜ ===== */
 #center{grid-area:2/2/11/11;background:radial-gradient(circle at 50% 30%,#1f7b69,#0f433a 72%);color:#fff;padding:calc(var(--bs)*.02);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--bs)*.012);min-height:0;text-align:center}
 #brand{font-weight:800;font-size:max(15px,calc(var(--bs)*.052));color:var(--gold);text-shadow:0 2px 0 #0007;line-height:1}
@@ -471,7 +485,7 @@ button.b-un,.mb[data-a="r"]{background:linear-gradient(#3d8fe0,#1f63b0);color:#f
     <li><b>Thành phố:</b> thuê theo bảng riêng từng ô (bấm vào ô để xem). Chủ có <b>đủ nhóm màu</b> thì đất trống thuê gấp đôi.</li>
     <li><b>Ga tàu:</b> thuê $25 / $50 / $100 / $200 tùy chủ có 1 đến 4 ga.</li>
     <li><b>Điện lực, Nước sạch:</b> thuê 4 × số xúc xắc, hoặc 10 × nếu chủ có cả hai.</li>
-    <li>Ô <b>Thuế</b>: nộp $200 (thuế thu nhập) hoặc $100 (thuế xa xỉ). Ô <b>Bến xe 🚌</b>: dừng ở đây thì bạn chọn <b>một ô bất kỳ</b> trên bàn cờ và đi thẳng tới đó (hoặc chọn ở lại). Đi tới ô XUẤT PHÁT thì nhận $200, đi tới ô khác không nhận. Tới ô nào thì xử lý như bình thường (mua đất, trả thuê, bốc thẻ…). Ô <b>Lễ hội 🎉</b>: dừng ở đây thì game chọn <b>ngẫu nhiên một ô đất</b> bạn đang sở hữu (không thế chấp) và ô đó thu <b>thuê gấp đôi</b> (hiện 🎉 trên ô). Mỗi người chỉ có 1 ô lễ hội: dừng ở Lễ hội lần nữa thì chuyển sang ô khác. Ô đổi chủ thì mất hiệu lực. Chưa có đất thì không được gì. Ô <b>Khí vận</b> và <b>Cơ hội</b>: bốc thẻ.</li>
+    <li>Ô <b>Thuế</b>: nộp $200 (thuế thu nhập) hoặc $100 (thuế xa xỉ). Ô <b>Bến xe 🚌</b>: dừng ở đây thì bạn bấm thẳng vào <b>một ô bất kỳ</b> trên bàn cờ (các ô sẽ sáng viền vàng), xe buýt sẽ chở bạn tới đó rồi biến mất (hoặc bấm nút để ở lại). Đi tới ô XUẤT PHÁT thì nhận $200, đi tới ô khác không nhận. Tới ô nào thì xử lý như bình thường (mua đất, trả thuê, bốc thẻ…). Ô <b>Lễ hội 🎉</b>: dừng ở đây thì game chọn <b>ngẫu nhiên một ô đất</b> bạn đang sở hữu (không thế chấp) và ô đó thu <b>thuê gấp đôi</b> (hiện 🎉 trên ô). Mỗi người chỉ có 1 ô lễ hội: dừng ở Lễ hội lần nữa thì chuyển sang ô khác. Ô đổi chủ thì mất hiệu lực. Chưa có đất thì không được gì. Ô <b>Khí vận</b> và <b>Cơ hội</b>: bốc thẻ.</li>
   </ul>
   <h4>🏠 Xây nhà</h4>
   <ul>
@@ -598,6 +612,7 @@ let GEN=0; // tăng khi thoát ván với máy, để ván cũ dừng hẳn
 const sleep=ms=>{const g=GEN;return new Promise(r=>setTimeout(()=>{if(g===GEN)r()},ms))};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let G=null,user=null;
+let BUSPICK=null,BUSFX=null;const RIDE=new Set(); // BẾN XE: chế độ chọn ô, sự kiện xe (đồng bộ online), người đang trên xe
 
 // ====== TIỀN KHỞI ĐIỂM ($1500 - $3000) ======
 const SM_MIN=1500,SM_MAX=3000;
@@ -644,7 +659,9 @@ const SND=(()=>{
     turn(){tone(880,0,.15,'sine',.14);tone(1175,.1,.28,'sine',.14);},
     ask(){tone(740,0,.1,'sine',.1);},
     double(){tone(600,0,.08,'square',.07,900);tone(900,.08,.12,'square',.07,1200);},
-    click(){tone(1000,0,.03,'square',.035);}
+    click(){tone(1000,0,.03,'square',.035);},
+    bus(){tone(349,0,.12,'square',.08);tone(440,0,.12,'square',.08);tone(349,.17,.12,'square',.08);tone(440,.17,.12,'square',.08);noise(.3,1.3,.07,180,'lowpass',.8);},
+    park(){tone(880,0,.08,'sine',.12);tone(1175,.08,.2,'sine',.12);noise(0,.25,.1,1200,'highpass');}
   };
   return{
     play(n,a){if(!ok())return;try{F[n]&&F[n](a)}catch(e){}},
@@ -777,15 +794,15 @@ function showGameUI(){['login','online','over'].forEach(i=>$(i).classList.add('h
 const gameData=()=>({P:G.P.map(p=>({m:p.money,x:p.pos,j:p.jail,a:p.alive,f:p.free||0})),own:G.own,lv:G.lv,mg:G.mg,fe:G.fest,sl:G.sl||Array(40).fill(0),t:G.t});
 function sync(now){
   if(!ROOM||!ROOM.host||!G||!ROOM.data||ROOM.data.state!=='playing')return;
-  clearTimeout(stT);const go=()=>ROOM&&ROOM.ref.update({game:gameData(),logs:LOGS,dice:DICE,ask:ASK}).catch(()=>{});
+  clearTimeout(stT);const go=()=>ROOM&&ROOM.ref.update({game:gameData(),logs:LOGS,dice:DICE,ask:ASK,bus:BUSFX}).catch(()=>{});
   now?go():stT=setTimeout(go,120);}
 $('rstart').onclick=async()=>{const d={...ROOM.data};d.players=d.players.filter(p=>!(d.left||[]).includes(p.uid));
   if(!ROOM.host)return;if(d.players.length<2)return note('Cần ít nhất 2 người còn trong phòng.');ROOM.data.players=d.players;
   const gid=Date.now(),sm=clampSM($('rm').value);
   G={P:d.players.map((p,i)=>({...p,col:COLS[i],bot:false,money:sm,pos:0,jail:0,alive:true})),own:Array(40).fill(-1),lv:Array(40).fill(0),mg:Array(40).fill(0),fest:Array(40).fill(0),sl:Array(40).fill(0),t:0};
-  DK={};HELD={};LOGS=[];ASK=null;DICE=null;WAIT=null;ROOM.data.state='playing';ROOM.gid=gid;
+  DK={};HELD={};LOGS=[];ASK=null;DICE=null;BUSFX=null;WAIT=null;ROOM.data.state='playing';ROOM.gid=gid;
   showGameUI();buildBoard();initDice();log(`Mỗi người có $${sm}. Chúc may mắn!`);firstPlayer();render();
-  await ROOM.ref.update({hostSeen:FV().serverTimestamp(),players:d.players,state:'playing',gid,chat:[],startMoney:sm,resp:null,acts:[],left:[],dice:null,ask:null,logs:LOGS,winner:'',game:gameData()});
+  await ROOM.ref.update({hostSeen:FV().serverTimestamp(),players:d.players,state:'playing',gid,chat:[],startMoney:sm,resp:null,acts:[],left:[],dice:null,ask:null,bus:null,logs:LOGS,winner:'',game:gameData()});
   play();};
 const mk=d=>({P:d.players.map((p,i)=>({...p,col:COLS[i],bot:false,money:d.game.P[i].m,pos:d.game.P[i].x,jail:d.game.P[i].j,alive:d.game.P[i].a,free:d.game.P[i].f||0})),own:d.game.own,lv:d.game.lv||Array(40).fill(0),mg:d.game.mg||Array(40).fill(0),fest:d.game.fe||Array(40).fill(0),sl:d.game.sl||Array(40).fill(0),t:d.game.t});
 function showOver(d){snd(d.winnerUid===fb.uid?'win':'lose');$('ovt').textContent=d.winnerUid===fb.uid?'🏆 Bạn là tỷ phú!':'Ván đã kết thúc';$('ovp').textContent=d.winner||'';
@@ -806,7 +823,7 @@ function onRoom(d){
   drawChat(d.chat);
   if(d.state==='playing'){
     if(ROOM.host){
-      if(!G&&d.game){(d.acts||[]).forEach(x=>ROOM.seen.add(x.id));G=mk(d);ROOM.gid=d.gid;DK={};HELD={};DICE=d.dice||null;AID=(d.ask?d.ask.id:0)+1;showGameUI();buildBoard();initDice();LOGS=d.logs||[];drawLog();render();
+      if(!G&&d.game){(d.acts||[]).forEach(x=>ROOM.seen.add(x.id));G=mk(d);ROOM.gid=d.gid;DK={};HELD={};DICE=d.dice||null;BUSFX=d.bus||null;AID=(d.ask?d.ask.id:0)+1;showGameUI();buildBoard();initDice();LOGS=d.logs||[];drawLog();render();
         (d.left||[]).forEach(u=>{const p=G.P.find(x=>x.uid===u);if(p&&p.alive)bankrupt(p,null);});
         log(took?`${eff(user).name} làm chủ phòng, ván tiếp tục.`:'Chủ phòng đã vào lại, ván tiếp tục.');play();return;}
       if(d.resp&&WAIT&&d.resp.id===WAIT.id){const w=WAIT;WAIT=null;w.res(d.resp.c);}
@@ -816,14 +833,15 @@ function onRoom(d){
       return;}
     if(!d.game)return;
     const fresh=ROOM.gid!==d.gid;
-    if(fresh){ROOM.gid=d.gid;ROOM.dn=0;ROOM.aid=0;showGameUI();buildBoard();initDice();}
+    if(fresh){ROOM.gid=d.gid;ROOM.dn=0;ROOM.aid=0;ROOM.bn=d.bus?d.bus.n:0;showGameUI();buildBoard();initDice();}
     const oldG=fresh?null:G,oldL=fresh?null:LOGS;
     G=mk(d);LOGS=d.logs||[];drawLog();render();
     if(oldG&&oldL)sfxDiff(oldG,G,oldL,LOGS);
     if(d.dice&&d.dice.n!==ROOM.dn){cdStop();ROOM.dn=d.dice.n;rollDice(d.dice.a,d.dice.b);}
+    if(d.bus&&d.bus.n!==ROOM.bn){ROOM.bn=d.bus.n;busRide(d.bus.p,d.bus.to);}
     const a=d.ask;
-    if(a&&a.id!==ROOM.aid){ROOM.aid=a.id;if(!a.uid)cdStop();else if(!a.msg.startsWith('Lượt của')||!cdT)cdStart();$('msg').textContent=a.msg;$('acts').innerHTML='';
-      if(a.uid===fb.uid&&a.btns.length)localAsk(a.msg,a.btns).then(c=>ROOM&&ROOM.ref.update({resp:{id:a.id,c}}));}
+    if(a&&a.id!==ROOM.aid){ROOM.aid=a.id;if(!a.uid)cdStop();else if(!a.msg.startsWith('Lượt của')||!cdT)cdStart();$('msg').textContent=a.msg;busOff();$('acts').innerHTML='';
+      if(a.uid===fb.uid&&a.btns.length)localAsk(a.msg,a.btns,a.bus).then(c=>ROOM&&ROOM.ref.update({resp:{id:a.id,c}}));}
   }else{
     if(d.state==='ended'&&ROOM.overFor!==d.gid){ROOM.overFor=d.gid;showOver(d);}
     if(!$('online').classList.contains('hide'))drawRoom(d);
@@ -1027,10 +1045,11 @@ Object.assign(ART,{
 const ARTC={go:1,gj:1,free:1,fest:1};
 function buildBoard(){
   MN=[];document.querySelectorAll('.mfly').forEach(e=>e.remove());
+  busOff();RIDE.clear();document.querySelectorAll('.busfx,.bpuff').forEach(e=>e.remove());
   document.querySelectorAll('.c').forEach(e=>e.remove());
   const b=$('board');
   S.forEach((s,i)=>{const[r,c]=pos(i),d=document.createElement('div');d.className='c t-'+s[1]+(ARTC[s[1]]?' art-c':'');
-    d.style.gridRow=r+1;d.style.gridColumn=c+1;d.onclick=()=>{tip(i);if(G)deed(i)};hoverFX(d,i);
+    d.style.gridRow=r+1;d.style.gridColumn=c+1;d.onclick=()=>{if(BUSPICK&&i!==20){const f=BUSPICK.cb;busOff();f(i);return;}tip(i);if(G)deed(i)};hoverFX(d,i);
     d.innerHTML=(ART[s[0]]||'')+(s[4]?`<b class="bar" style="background:${s[4]}"></b>`:'')+
       (ICON[s[1]]?`<span class="ic">${cellIcon(s)}</span>`:'')+
       `<span class="nm"><span class="l">${s[0]}</span><span class="sh">${SHORT[s[0]]||s[0]}</span></span>`+(s[2]?`<span class="pr">$${s[2]}</span>`:'')+'<div class="hs"></div><div class="tk"></div>';
@@ -1055,7 +1074,7 @@ function render(){sync();if(MGOPEN)mgShow();
     c.style.background=o>=0?`color-mix(in srgb,${G.P[o].col} 22%,#f7f9f2)`:'';
     c.style.filter=G.mg&&G.mg[i]?'grayscale(1) brightness(.75)':'';
     const L=G.lv?G.lv[i]:0;c.querySelector('.hs').innerHTML=(festOn(i)?'<span class="ht">🎉</span>':'')+(saleOf(i)?'<span class="ht">🏷️</span>':'')+(L>=MAX_LV?'<span class="ht">🏨</span>':'<span class="hh">🏠</span>'.repeat(L));
-    c.querySelector('.tk').innerHTML=G.P.filter(p=>p.alive&&p.pos===i).map(p=>TOKEN(p,p===G.P[G.t])).join('');});
+    c.querySelector('.tk').innerHTML=G.P.filter((p,k)=>p.alive&&p.pos===i&&!RIDE.has(k)).map(p=>TOKEN(p,p===G.P[G.t])).join('');});
   const diff=G.P.map((p,i)=>trackMoney(p,i));
   $('pl').innerHTML=G.P.map((p,i)=>{
     const n=G.own.filter(o=>o===i).length,hz=G.own.reduce((a,o,j)=>o===i&&G.lv[j]>=1&&G.lv[j]<MAX_LV?a+G.lv[j]:a,0),ht=G.own.filter((o,j)=>o===i&&G.lv[j]>=MAX_LV).length;
@@ -1104,12 +1123,12 @@ function drawLog(){checkCard();$('log').innerHTML=LOGS.map(t=>`<div>${colorNames
   const s=LOGS.length+'|'+(LOGS[0]||'');if(s!==_ls){_ls=s;}}
 function log(t){LOGS.unshift(t);if(LOGS.length>40)LOGS.length=40;drawLog();sfxLog(t);}
 let AID=0;
-function ask(msg,btns,p,def){const pr=ask0(msg,btns,p);
+function ask(msg,btns,p,def,bus){const pr=ask0(msg,btns,p,bus);
   if(!p||p.bot||/^Lượt của/.test(msg))return pr;
   // own=false: menu mở trong lúc đồng hồ lượt đang chạy, không tính lỗi riêng
   const id=AID,g=GEN,own=!cdT;if(own)cdStart();
   return new Promise(r=>{let done=false;
-    const tm=setTimeout(()=>{if(done||g!==GEN||AID!==id)return;done=true;WAIT=null;$('acts').innerHTML='';
+    const tm=setTimeout(()=>{if(done||g!==GEN||AID!==id)return;done=true;WAIT=null;busOff();$('acts').innerHTML='';
       log(`⏰ ${p.name} không trả lời kịp, chọn mặc định`);if(own){cdStop();strike(p);}
       r(def===undefined?btns.length-1:def);},TURN_SEC*1000);
     pr.then(v=>{if(done)return;done=true;clearTimeout(tm);if(g===GEN){if(own)cdStop();p.to=0;}r(v);});});
@@ -1121,16 +1140,16 @@ function strike(p){p.to=(p.to||0)+1;if(!ROOM||!p.uid||!p.alive)return;
   log(`🚫 ${p.name} không thao tác ${MAX_AFK} lần liên tiếp, bị mời ra`);bankrupt(p,null);
   if(p.uid===fb.uid)leaveRoom().then(()=>{$('cfgnote').textContent='Bạn bị đưa ra vì không thao tác 3 lần liên tiếp.';});
   else kickPlayer(p.uid);}
-function ask0(msg,btns,p){
+function ask0(msg,btns,p,bus){
   const id=++AID,remote=ROOM&&p&&p.uid&&p.uid!==fb.uid;
-  if(ROOM&&ROOM.host){ASK={id,uid:p?p.uid:'',msg,btns:remote?btns:[]};sync(true);}
+  if(ROOM&&ROOM.host){ASK={id,uid:p?p.uid:'',msg,btns:remote?btns:[],bus:bus?1:0};sync(true);}
   if(remote){$('msg').textContent=`Đang chờ ${p.name}…`;$('acts').innerHTML='';return new Promise(res=>{WAIT={id,res}});}
-  return localAsk(msg,btns);
+  return localAsk(msg,btns,bus);
 }
-function localAsk(msg,btns){snd(/^Lượt của/.test(msg)?'turn':'ask');$('dice').classList.toggle('ready',/^Lượt của/.test(msg));
+function localAsk(msg,btns,bus){snd(/^Lượt của/.test(msg)?'turn':'ask');$('dice').classList.toggle('ready',/^Lượt của/.test(msg));
   $('msg').textContent=msg;const a=$('acts');a.innerHTML='';$('center').classList.toggle('many',btns.length>4);
-  return new Promise(res=>btns.forEach((t,i)=>{const e=document.createElement('button');e.textContent=t;if(/^Thế chấp /.test(t))e.className='b-mg';else if(/^Chuộc /.test(t))e.className='b-un';
-    e.onclick=()=>{a.innerHTML='';$('dice').classList.remove('ready');res(i)};a.appendChild(e);if(i===0)e.focus();}));
+  return new Promise(res=>{if(bus)busOn(k=>{a.innerHTML='';res(k+1)});btns.forEach((t,i)=>{const e=document.createElement('button');e.textContent=t;if(/^Thế chấp /.test(t))e.className='b-mg';else if(/^Chuộc /.test(t))e.className='b-un';
+    e.onclick=()=>{busOff();a.innerHTML='';$('dice').classList.remove('ready');res(i)};a.appendChild(e);if(i===0)e.focus();})});
 }
 
 // ====== XÚC XẮC 3D ======
@@ -1176,7 +1195,7 @@ function newGame(nb){const sm=clampSM($('smoney').value);
   P.forEach((p,i)=>Object.assign(p,{col:COLS[i],money:sm,pos:0,jail:0,alive:true}));
   G={P,own:Array(40).fill(-1),lv:Array(40).fill(0),mg:Array(40).fill(0),fest:Array(40).fill(0),sl:Array(40).fill(0),t:0};
   $('login').classList.add('hide');$('game').classList.remove('hide');
-  DK={};HELD={};LOGS=[];ASK=null;DICE=null;$('stay').classList.add('hide');$('again').textContent='Về màn hình chính';$('log').innerHTML='';buildBoard();initDice();render();log(`Mỗi người có $${sm}. Chúc bạn may mắn!`);firstPlayer();
+  DK={};HELD={};LOGS=[];ASK=null;DICE=null;BUSFX=null;$('stay').classList.add('hide');$('again').textContent='Về màn hình chính';$('log').innerHTML='';buildBoard();initDice();render();log(`Mỗi người có $${sm}. Chúc bạn may mắn!`);firstPlayer();
   const s=stats();const k=user.id;s[k]=s[k]||{w:0,g:0};s[k].g++;try{localStorage.setItem('typhu_stats',JSON.stringify(s))}catch(e){}
   play();
 }
@@ -1417,15 +1436,52 @@ function busBot(p,d){const me=G.P.indexOf(p);let best=-1,bs=0;
     }else if(s[1]==='tax')v=-s[2];else if(s[1]==='gj')v=-999;else if(s[1]==='go')v=90;
     v+=Math.random();if(v>bs){bs=v;best=i;}}
   return bs>1?best:-1;}
+function busOn(cb){BUSPICK={cb};$('board').classList.add('bus-mode');
+  document.querySelectorAll('#board .c').forEach((c,i)=>c.classList.toggle('bus-opt',i!==20));}
+function busOff(){BUSPICK=null;const b=$('board');if(!b)return;b.classList.remove('bus-mode');
+  b.querySelectorAll('.c.bus-opt').forEach(c=>c.classList.remove('bus-opt'));}
+// Người chơi bấm thẳng vào ô trên bàn cờ: ask trả về k+1 (k là số ô), 0 là ở lại Bến xe
 async function pickBus(p,d){
   if(p.bot)return busBot(p,d);
-  for(;;){
-    const c=await ask('🚌 Bến xe: chọn cạnh bàn cờ có ô bạn muốn tới',[...BUS_SIDES.map(x=>x[0]),'Ở lại Bến xe'],p,BUS_SIDES.length);
-    if(c>=BUS_SIDES.length)return -1;
-    const [,a,b]=BUS_SIDES[c],L=Array.from({length:b-a+1},(_,k)=>a+k);
-    const r=await ask('Chọn ô muốn đi tới',[...L.map(busLabel),'← Chọn cạnh khác'],p,-1);
-    if(r<0)return -1;if(r<L.length)return L[r];
-  }}
+  const c=await ask('🚌 Bến xe: bấm thẳng vào ô bạn muốn tới trên bàn cờ',['Ở lại Bến xe'],p,0,1);
+  return c>=1&&c<=40&&c-1!==20?c-1:-1;}
+const BUS_SVG=`<svg viewBox="0 0 120 64" aria-hidden="true"><rect x="4" y="8" width="112" height="40" rx="10" fill="#e8861a" stroke="#13211d" stroke-width="3"/><rect x="5.5" y="32" width="109" height="7" fill="#f4c430"/><g fill="#bfe7f5" stroke="#13211d" stroke-width="2"><rect x="12" y="14" width="17" height="15" rx="3"/><rect x="33" y="14" width="17" height="15" rx="3"/><rect x="54" y="14" width="17" height="15" rx="3"/><rect x="75" y="14" width="17" height="15" rx="3"/><path d="M96 14h9q5 0 5 5v10H96z"/></g><circle cx="113" cy="38" r="3" fill="#fff6b0" stroke="#13211d" stroke-width="1.5"/><circle cx="30" cy="50" r="9.5" fill="#13211d"/><g class="bw"><circle cx="30" cy="50" r="4.5" fill="#cfd6dd"/><path d="M30 46v8M26 50h8" stroke="#13211d" stroke-width="1.6"/></g><circle cx="90" cy="50" r="9.5" fill="#13211d"/><g class="bw"><circle cx="90" cy="50" r="4.5" fill="#cfd6dd"/><path d="M90 46v8M86 50h8" stroke="#13211d" stroke-width="1.6"/></g></svg>`;
+function busPuff(x,y,sz,dx,dy,ms){const e=document.createElement('i');e.className='bpuff';
+  e.style.cssText=`left:${x-sz/2}px;top:${y-sz/2}px;width:${sz}px;height:${sz}px`;$('board').appendChild(e);
+  e.animate([{transform:'translate(0,0) scale(.4)',opacity:.75},{transform:`translate(${dx}px,${dy}px) scale(1.5)`,opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'}).onfinish=()=>e.remove();}
+// Xe buýt xuất hiện ở Bến xe, chở quân cờ thẳng tới ô đích, thả khách xuống rồi biến mất
+async function busRide(idx,to,onArrive){
+  const g=GEN,pl=G&&G.P[idx],board=$('board'),cells=board.querySelectorAll('.c'),A=cells[20],B=cells[to];
+  const arrive=()=>{if(onArrive)onArrive();RIDE.delete(idx);if(G)render();};
+  if(!pl||!A||!B||!board.offsetWidth){arrive();return;}
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(ROOM&&ROOM.host&&onArrive){BUSFX={n:Date.now(),p:idx,to};sync(true);}
+  RIDE.add(idx);render();snd('bus');
+  const cw=A.offsetWidth,ch=A.offsetHeight,W=Math.round(Math.min(150,Math.max(44,Math.min(cw,ch)*1.9))),H=Math.round(W*.54);
+  const ax=A.offsetLeft+cw/2,ay=A.offsetTop+ch/2,dx=B.offsetLeft+B.offsetWidth/2-ax,dy=B.offsetTop+B.offsetHeight/2-ay;
+  const ang=Math.atan2(dy,dx)*180/Math.PI,flip=Math.abs(ang)>90?-1:1,rot=flip<0?ang-180*Math.sign(ang):ang;
+  const el=document.createElement('div');el.className='busfx';
+  el.style.cssText=`left:${ax}px;top:${ay}px;width:${W}px;height:${H}px;--pw:${W*.2}px`;
+  el.innerHTML=`<div class="bbody">${BUS_SVG}</div><div class="bpass" style="transform:translate(-50%,-50%) scale(${flip},1) rotate(${-rot}deg)">${TOKEN(pl,false)}</div>`;
+  board.appendChild(el);
+  const T=(x,y,k)=>`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) rotate(${rot}deg) scale(${flip*k},${k})`;
+  const dist=Math.hypot(dx,dy),pop=reduce?1:330,D=reduce?1:Math.round(Math.min(2300,Math.max(1100,800+dist/cw*95))),out=reduce?200:420;
+  const a1=el.animate([
+    {transform:T(0,0,.2),opacity:0,offset:0,easing:'cubic-bezier(.3,1.5,.5,1)'},
+    {transform:T(0,0,1),opacity:1,offset:pop/(pop+D),easing:'cubic-bezier(.5,0,.3,1)'},
+    {transform:T(dx,dy,1),opacity:1,offset:1}],{duration:pop+D,fill:'forwards'});
+  const ut=reduce?0:setInterval(()=>{const t=a1.currentTime||0;if(t<pop||t>pop+D-80)return;
+    const r=el.getBoundingClientRect(),br=board.getBoundingClientRect(),n=dist||1,
+      cx=r.left+r.width/2-br.left-board.clientLeft,cy=r.top+r.height/2-br.top-board.clientTop;
+    busPuff(cx-dx/n*W*.42,cy-dy/n*W*.42,W*.2,-dx/n*W*.25,-dy/n*W*.25-W*.1,520);},90);
+  await new Promise(r=>{a1.onfinish=r;a1.oncancel=r;});clearInterval(ut);
+  if(g!==GEN){el.remove();RIDE.clear();return;}
+  snd('park');arrive();
+  if(!reduce)for(let k=0;k<8;k++){const t=k/8*6.283;busPuff(ax+dx,ay+dy,W*.22,Math.cos(t)*W*.7,Math.sin(t)*W*.5,560);}
+  el.animate([{transform:T(dx,dy,1),opacity:1},{transform:T(dx,dy,1.25),opacity:.9,offset:.3},{transform:T(dx,dy,.1),opacity:0}],
+    {duration:out,easing:'ease-in',fill:'forwards'}).onfinish=()=>el.remove();
+  await new Promise(r=>setTimeout(r,220));
+}
 async function land(p,d,opt){if(opt&&opt.u10)d=(1+Math.random()*6|0)+(1+Math.random()*6|0);
   const s=S[p.pos],t=s[1],me=G.P.indexOf(p);
   if(t==='p'||t==='rail'||t==='util'){
@@ -1452,8 +1508,8 @@ async function land(p,d,opt){if(opt&&opt.u10)d=(1+Math.random()*6|0)+(1+Math.ran
   else if(t==='fest')festival(p);
   else if(t==='free'){const dest=await pickBus(p,d);
     if(dest>=0&&p.alive){log(`🚌 ${p.name} đi Bến xe tới ${S[dest][0]}`);
-      if(dest===0){p.money+=200;log(`${p.name} qua XUẤT PHÁT, nhận $200`);}
-      p.pos=dest;render();await land(p,d);}
+      await busRide(G.P.indexOf(p),dest,()=>{if(dest===0){p.money+=200;log(`${p.name} qua XUẤT PHÁT, nhận $200`);}p.pos=dest;});
+      render();await land(p,d);}
     else if(p.alive)log(`🚌 ${p.name} ở lại Bến xe`);}
   await settleAll();render();
 }
