@@ -63,6 +63,10 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 .ic{display:block;font-size:1.5em;line-height:1.1;margin-top:3px}
 .pr{margin:auto auto 1px;background:var(--ink);color:#ffe9a8;font-weight:700;font-size:.86em;padding:0 .5em;border-radius:99px}
 .c{isolation:isolate}
+.ow{display:none;position:absolute;inset:0;z-index:1;pointer-events:none;box-sizing:border-box;border:3px solid var(--oc,transparent);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px #fff}
+.c .nm,.c .pr,.c .ic{position:relative;z-index:2}
+.c.owned{padding-top:4px}
+.c.owned .ow{display:block}
 .art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .c.art-c{justify-content:flex-end!important;padding-bottom:3px}
 .c.art-c .ic{display:none}
@@ -442,12 +446,7 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 @media (max-height:600px) and (orientation:landscape),(orientation:portrait){#center.many #head,#center.many #tip,#center.many #dice{display:none}#center.many #acts{max-height:calc(var(--bs)*.55)}}
 @media (orientation:portrait) and (max-width:600px){.c{font-size:max(8px,calc(var(--bs)*.0195))}.nm .l{display:none}.nm .sh{display:inline}.c.t-go .ic,.c.t-jail .ic,.c.t-free .ic,.c.t-gj .ic,.c.t-fest .ic{font-size:1.35em}}
 
-/* điện thoại: dải màu nhóm trải kín cả ô đất, tên nằm trên nền màu (chủ sở hữu vẫn thấy qua viền trong màu quân cờ) */
-@media (orientation:portrait),(max-height:600px) and (orientation:landscape){
-  .c.t-p{background:var(--g)!important}
-  .c.t-p .bar{background:transparent!important;border:0;box-shadow:none;height:auto;min-height:0;flex:1}
-  .c.t-p .nm{background:none;box-shadow:none}
-}
+/* điện thoại: chỉ tô màu nhóm ở dải tên (giống máy tính), phần còn lại của ô giữ nền sáng */
 #btns{flex-wrap:wrap}.tc .mb{min-height:26px;padding:.1em .5em;font-size:11px;margin:1px}
 button.b-mg,.mb[data-a="m"]{background:linear-gradient(#d9534f,#a82f2b);color:#fff;box-shadow:0 2px 0 #6e1a17}
 button.b-un,.mb[data-a="r"]{background:linear-gradient(#3d8fe0,#1f63b0);color:#fff;box-shadow:0 2px 0 #133f73}
@@ -571,7 +570,7 @@ body{touch-action:manipulation}
   <ul>
     <li>Dừng ở ô đất chưa có chủ (thành phố, ga tàu, điện lực, nước sạch): <b>mua</b> nếu đủ tiền. Bỏ qua hoặc không đủ tiền thì ô đó được <b>đấu giá</b>.</li>
     <li>Dừng ở đất người khác: <b>trả tiền thuê</b> cho chủ. Đất đang thế chấp thì không phải trả.</li>
-    <li><b>Màu nhóm:</b> tên mỗi ô đất nằm ngay trên dải màu nhóm của nó (nâu, xanh lơ, hồng sen, tím, lục ngọc, vàng, xanh chanh, chàm). Các màu này cố ý <b>không trùng</b> màu quân cờ (đỏ, xanh dương, xanh lá, cam) để khỏi nhầm.</li>
+    <li><b>Màu nhóm:</b> tên mỗi ô đất nằm ngay trên dải màu nhóm của nó (nâu, xanh lơ, hồng sen, tím mận, ngọc nhạt, vàng, cát, xám than). Các màu này cố ý <b>không trùng</b> màu quân cờ (đỏ, xanh dương, xanh lá, cam) để khỏi nhầm.</li>
     <li><b>Thành phố:</b> thuê theo bảng riêng từng ô (bấm vào ô để xem). Chủ có <b>đủ nhóm màu</b> thì đất trống thuê gấp đôi.</li>
     <li><b>Ga tàu:</b> thuê $25 / $50 / $100 / $200 tùy chủ có 1 đến 4 ga.</li>
     <li><b>Điện lực, Nước sạch:</b> thuê 4 × số xúc xắc, hoặc 10 × nếu chủ có cả hai.</li>
@@ -580,7 +579,7 @@ body{touch-action:manipulation}
   <h4>🏠 Xây nhà</h4>
   <ul>
     <li>Cần sở hữu <b>cả nhóm màu</b>, không ô nào trong nhóm đang thế chấp, và phải <b>xây đều</b> giữa các ô.</li>
-    <li>Mỗi ô tối đa 5 cấp: 1 đến 4 nhà, cấp 5 là <b>khách sạn 🏨</b>. Giá xây mỗi cấp: $50 (nâu, xanh lơ), $100 (hồng sen, tím), $150 (lục ngọc, vàng), $200 (xanh chanh, chàm).</li>
+    <li>Mỗi ô tối đa 5 cấp: 1 đến 4 nhà, cấp 5 là <b>khách sạn 🏨</b>. Giá xây mỗi cấp: $50 (nâu, xanh lơ), $100 (hồng sen, tím mận), $150 (ngọc nhạt, vàng), $200 (cát, xám than).</li>
     <li>Ví dụ tiền thuê Hà Nội: đất trống $50, 1 nhà $200, 2 nhà $600, 3 nhà $1400, 4 nhà $1700, khách sạn $2000.</li>
     <li>Bán nhà nhận lại <b>một nửa</b> giá xây mỗi cấp, và cũng phải bán đều: chỉ bán được ô đang có nhiều nhà nhất trong nhóm màu (ví dụ nhóm đang có 1-2-1 nhà thì phải bán ô có 2 nhà trước). Có thể bán <b>nhiều cấp một lúc</b> (bấm nút "Bán 2 cấp", "Bán 3 cấp"... trong 🏗️ Tài sản), miễn không phá luật bán đều.</li>
     <li>Số nhà và khách sạn <b>không giới hạn</b>: ngân hàng không bao giờ hết nhà.</li>
@@ -677,9 +676,9 @@ const FIREBASE_CONFIG = {apiKey:'AIzaSyBp8C_WgzxzMdIhAqaAmquKqWhpbEDszQY',authDo
 // ====== DỮ LIỆU BÀN CỜ (40 ô) ======
 // [tên, loại, giá, tiền thuê, màu nhóm]
 // 8 nhóm đất. Quân cờ đã dùng ĐỎ, XANH DƯƠNG, XANH LÁ, CAM (xem COLS) nên nhóm đất không dùng các màu đó.
-// Tên biến giữ theo thứ tự giá (rẻ -> đắt) để khỏi sửa chỗ khác: BR=Nâu, LB=Xanh lơ, PK=Hồng sen, OR=Tím, RD=Lục ngọc, YL=Vàng, GR=Xanh chanh, BL=Chàm.
-const BR='#8b5a2b',LB='#1aa7e8',PK='#ee1b8c',OR='#a63fba',RD='#14b87a',YL='#f4d629',GR='#b8e32b',BL='#5a4ad6';
-const GN={[BR]:'Nâu',[LB]:'Xanh lơ',[PK]:'Hồng sen',[OR]:'Tím',[RD]:'Lục ngọc',[YL]:'Vàng',[GR]:'Xanh chanh',[BL]:'Chàm'};
+// Tên biến giữ theo thứ tự giá (rẻ -> đắt) để khỏi sửa chỗ khác: BR=Nâu, LB=Xanh lơ, PK=Hồng sen, OR=Tím mận, RD=Ngọc nhạt, YL=Vàng, GR=Cát, BL=Xám than.
+const BR='#6b4a2b',LB='#8fd6f2',PK='#f06eb0',OR='#8e2a7e',RD='#8eecd0',YL='#f6ec7a',GR='#d8c49a',BL='#37474f';
+const GN={[BR]:'Nâu',[LB]:'Xanh lơ',[PK]:'Hồng sen',[OR]:'Tím mận',[RD]:'Ngọc nhạt',[YL]:'Vàng',[GR]:'Cát',[BL]:'Xám than'};
 const fgOf=c=>{const n=parseInt(c.slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000>135?'#13211d':'#fff'}; // chữ đen hay trắng cho dễ đọc trên màu nền
 const S=[
 ["XUẤT PHÁT","go"],["Cà Mau","p",60,2,BR],["Khí vận","ch"],["Bạc Liêu","p",60,4,BR],["Thuế thu nhập","tax",200],
@@ -1222,7 +1221,7 @@ function buildBoard(){
     const nmH=`<span class="nm"><span class="l">${s[0]}</span><span class="sh">${SHORT[s[0]]||s[0]}</span></span>`;
     d.innerHTML=(ART[s[0]]||'')+(s[4]?`<b class="bar" style="background:${s[4]}">${nmH}</b>`:'')+
       (ICON[s[1]]?`<span class="ic">${cellIcon(s)}</span>`:'')+
-      (s[4]?'':nmH)+(s[2]?`<span class="pr">$${s[2]}</span>`:'')+'<div class="hs"></div><div class="tk"></div>';
+      (s[4]?'':nmH)+(s[2]?`<span class="pr">$${s[2]}</span>`:'')+'<i class="ow"></i><div class="hs"></div><div class="tk"></div>';
     b.appendChild(d);});
 }
 const PAWN=(col,on)=>`<svg class="pawn${on?' on':''}" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2A5 5 0 0 1 14.6 11.3C17 13 18 17 18.5 22L21 22.5Q22.5 23 22.5 25L22.5 28Q22.5 29.5 21 29.5L3 29.5Q1.5 29.5 1.5 28L1.5 25Q1.5 23 3 22.5L5.5 22C6 17 7 13 9.4 11.3A5 5 0 0 1 12 2Z" fill="${col}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="10.4" cy="5.4" rx="1.7" ry="1.2" fill="#fff" fill-opacity=".5"/></svg>`;
@@ -1243,7 +1242,7 @@ function render(){sync();if(MGOPEN)mgShow();else if(DEEDI>=0&&!$('cv').classList
   cells.forEach((c,i)=>{const o=G.own[i];
     const sk=(o>=0?G.P[o].col:'')+'|'+(G.mg&&G.mg[i]?1:0);
     if(c._sk!==sk){c._sk=sk;
-      c.style.boxShadow=o>=0?`inset 0 0 0 4px ${G.P[o].col}`:'';
+      c.classList.toggle('owned',o>=0);if(o>=0)c.style.setProperty('--oc',G.P[o].col);
       c.style.background=o>=0?`color-mix(in srgb,${G.P[o].col} 22%,#f7f9f2)`:'';
       c.style.filter=G.mg&&G.mg[i]?'grayscale(1) brightness(.75)':'';}
     const L=G.lv?G.lv[i]:0;
