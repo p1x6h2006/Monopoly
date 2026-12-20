@@ -418,9 +418,9 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
   #side{grid-template-rows:auto minmax(0,1fr) auto auto;row-gap:3px}
   #pl{grid-area:1/1/5/2}
   #log{grid-area:1/3/5/4}
-  #side .rb2{display:block;grid-area:3/2;justify-self:center;align-self:end}
+  #side .rb2{display:block}
   #btns{grid-area:4/2;justify-self:center;align-self:end}
-  #side .fs,#side .rb2,#gleave,#mgbtn{min-height:24px;min-width:0;padding:.15em .6em;font-size:10.5px;white-space:nowrap;border-radius:8px;box-shadow:0 1px 0 #7a5516}
+  #side .fs,#side .rb2,#gleave{min-height:24px;min-width:0;padding:.15em .6em;font-size:10.5px;white-space:nowrap;border-radius:8px;box-shadow:0 1px 0 #7a5516}
   #center{padding-bottom:58px}
 }
 @media (orientation:portrait){
@@ -428,7 +428,7 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
   #side{display:grid;grid-template-columns:1fr;gap:6px}
   #side .rb2{display:block;justify-self:center}
   #btns{justify-self:center}
-  #side .fs,#side .rb2,#gleave,#mgbtn{min-height:30px;padding:.2em .7em;font-size:12px;white-space:nowrap;border-radius:8px;box-shadow:0 1px 0 #7a5516}
+  #side .fs,#side .rb2,#gleave{min-height:30px;padding:.2em .7em;font-size:12px;white-space:nowrap;border-radius:8px;box-shadow:0 1px 0 #7a5516}
 }
 
 /* ===== ĐIỆN THOẠI: nút hành động nhỏ lại để không che đồng hồ đếm giây ===== */
@@ -517,7 +517,7 @@ body{touch-action:manipulation}
     <div id="chat" class="hide"><button type="button" id="chead">💬 Chat</button><div id="cbody"><div id="clist"></div>
       <form id="cform" autocomplete="off"><input id="cin" maxlength="150" placeholder="Nhắn gì đó…"><button>Gửi</button></form></div></div>
   </div></div>
-  <aside id="side"><div id="pl"></div><div id="log"></div><button type="button" id="rbtn2" class="rb2">📖 Luật chơi</button><div id="btns"><button type="button" id="mgbtn" class="alt">🏗️ Tài sản</button><button type="button" class="fs">⛶ Toàn màn hình</button><button id="gleave" class="alt">🚪 Thoát phòng</button></div></aside>
+  <aside id="side"><div id="pl"></div><div id="log"></div><div id="btns"><button type="button" id="rbtn2" class="rb2">📖 Luật chơi</button><button type="button" class="fs">⛶ Toàn màn hình</button><button id="gleave" class="alt">🚪 Thoát phòng</button></div></aside>
 </div>
 
 <div id="profile" class="hide"><div class="card">
@@ -571,7 +571,7 @@ body{touch-action:manipulation}
   <ul>
     <li>Dừng ở ô đất chưa có chủ (thành phố, ga tàu, điện lực, nước sạch): <b>mua</b> nếu đủ tiền. Bỏ qua hoặc không đủ tiền thì ô đó được <b>đấu giá</b>.</li>
     <li>Dừng ở đất người khác: <b>trả tiền thuê</b> cho chủ. Đất đang thế chấp thì không phải trả.</li>
-    <li><b>Màu nhóm:</b> tên mỗi ô đất nằm ngay trên dải màu nhóm của nó (nâu, xanh ngọc, hồng, tím, xám, vàng, xanh chanh, đen). Các màu này cố ý <b>không trùng</b> màu quân cờ (đỏ, xanh dương, xanh lá, cam) để khỏi nhầm.</li>
+    <li><b>Màu nhóm:</b> tên mỗi ô đất nằm ngay trên dải màu nhóm của nó (nâu, xanh lơ, hồng sen, tím, lục ngọc, vàng, xanh chanh, chàm). Các màu này cố ý <b>không trùng</b> màu quân cờ (đỏ, xanh dương, xanh lá, cam) để khỏi nhầm.</li>
     <li><b>Thành phố:</b> thuê theo bảng riêng từng ô (bấm vào ô để xem). Chủ có <b>đủ nhóm màu</b> thì đất trống thuê gấp đôi.</li>
     <li><b>Ga tàu:</b> thuê $25 / $50 / $100 / $200 tùy chủ có 1 đến 4 ga.</li>
     <li><b>Điện lực, Nước sạch:</b> thuê 4 × số xúc xắc, hoặc 10 × nếu chủ có cả hai.</li>
@@ -580,7 +580,7 @@ body{touch-action:manipulation}
   <h4>🏠 Xây nhà</h4>
   <ul>
     <li>Cần sở hữu <b>cả nhóm màu</b>, không ô nào trong nhóm đang thế chấp, và phải <b>xây đều</b> giữa các ô.</li>
-    <li>Mỗi ô tối đa 5 cấp: 1 đến 4 nhà, cấp 5 là <b>khách sạn 🏨</b>. Giá xây mỗi cấp: $50 (nâu, xanh ngọc), $100 (hồng, tím), $150 (xám, vàng), $200 (xanh chanh, đen).</li>
+    <li>Mỗi ô tối đa 5 cấp: 1 đến 4 nhà, cấp 5 là <b>khách sạn 🏨</b>. Giá xây mỗi cấp: $50 (nâu, xanh lơ), $100 (hồng sen, tím), $150 (lục ngọc, vàng), $200 (xanh chanh, chàm).</li>
     <li>Ví dụ tiền thuê Hà Nội: đất trống $50, 1 nhà $200, 2 nhà $600, 3 nhà $1400, 4 nhà $1700, khách sạn $2000.</li>
     <li>Bán nhà nhận lại <b>một nửa</b> giá xây mỗi cấp, và cũng phải bán đều: chỉ bán được ô đang có nhiều nhà nhất trong nhóm màu (ví dụ nhóm đang có 1-2-1 nhà thì phải bán ô có 2 nhà trước). Có thể bán <b>nhiều cấp một lúc</b> (bấm nút "Bán 2 cấp", "Bán 3 cấp"... trong 🏗️ Tài sản), miễn không phá luật bán đều.</li>
     <li>Số nhà và khách sạn <b>không giới hạn</b>: ngân hàng không bao giờ hết nhà.</li>
@@ -613,7 +613,7 @@ body{touch-action:manipulation}
   </ul>
   <h4>🏗️ Xây nhà, thế chấp, bán nhà</h4>
   <ul>
-    <li>Bấm <b>🏗️ Tài sản</b> bất cứ lúc nào, kể cả lượt người khác hoặc khi đang ở tù, để xây, bán nhà, thế chấp, chuộc đất.</li>
+    <li>Chạm vào ô đất của bạn trên bàn cờ, kể cả lượt người khác hoặc khi đang ở tù, để xây, bán nhà, thế chấp, chuộc đất.</li>
     <li>Không thấy nút <b>Xây</b>? Có thể do: chưa đủ nhóm màu, có ô đang thế chấp, chưa xây đều, hoặc thiếu tiền.</li>
     <li>Không thấy nút <b>Bán nhà</b>? Thường là do ô khác trong cùng nhóm màu đang nhiều nhà hơn: hãy bán ô đó trước. Bấm thẳng vào ô đất của bạn trên bàn cờ cũng hiện các nút Xây, Bán, Thế chấp và lý do nếu chưa bán được.</li>
     <li>Không thấy nút <b>Thế chấp</b>? Nhóm màu đó còn nhà, hãy bán hết nhà trước.</li>
@@ -677,9 +677,9 @@ const FIREBASE_CONFIG = {apiKey:'AIzaSyBp8C_WgzxzMdIhAqaAmquKqWhpbEDszQY',authDo
 // ====== DỮ LIỆU BÀN CỜ (40 ô) ======
 // [tên, loại, giá, tiền thuê, màu nhóm]
 // 8 nhóm đất. Quân cờ đã dùng ĐỎ, XANH DƯƠNG, XANH LÁ, CAM (xem COLS) nên nhóm đất không dùng các màu đó.
-// Tên biến giữ theo thứ tự giá (rẻ -> đắt) để khỏi sửa chỗ khác: BR=Nâu, LB=Xanh ngọc, PK=Hồng, OR=Tím, RD=Xám, YL=Vàng, GR=Xanh chanh, BL=Đen.
-const BR='#8b5a2b',LB='#19bccf',PK='#f06ab0',OR='#9c3fb5',RD='#8d99a3',YL='#f4d629',GR='#b8e32b',BL='#2a2f33';
-const GN={[BR]:'Nâu',[LB]:'Xanh ngọc',[PK]:'Hồng',[OR]:'Tím',[RD]:'Xám',[YL]:'Vàng',[GR]:'Xanh chanh',[BL]:'Đen'};
+// Tên biến giữ theo thứ tự giá (rẻ -> đắt) để khỏi sửa chỗ khác: BR=Nâu, LB=Xanh lơ, PK=Hồng sen, OR=Tím, RD=Lục ngọc, YL=Vàng, GR=Xanh chanh, BL=Chàm.
+const BR='#8b5a2b',LB='#1aa7e8',PK='#ee1b8c',OR='#a63fba',RD='#14b87a',YL='#f4d629',GR='#b8e32b',BL='#5a4ad6';
+const GN={[BR]:'Nâu',[LB]:'Xanh lơ',[PK]:'Hồng sen',[OR]:'Tím',[RD]:'Lục ngọc',[YL]:'Vàng',[GR]:'Xanh chanh',[BL]:'Chàm'};
 const fgOf=c=>{const n=parseInt(c.slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000>135?'#13211d':'#fff'}; // chữ đen hay trắng cho dễ đọc trên màu nền
 const S=[
 ["XUẤT PHÁT","go"],["Cà Mau","p",60,2,BR],["Khí vận","ch"],["Bạc Liêu","p",60,4,BR],["Thuế thu nhập","tax",200],
@@ -1898,7 +1898,6 @@ function doAct(p,a,i,n){
   const f={b:build,s:(q,j)=>sellN(q,j,n||1),m:mortgage,r:redeem}[a];if(f)f(p,i);}
 function mgAct(a,i,n){if(ROOM&&!ROOM.host){ROOM.ref.update({acts:FV().arrayUnion({id:Date.now()+'.'+Math.random(),u:fb.uid,a,i,n:n||1})}).catch(()=>{});return;}
   doAct(G.P[myIdx()],a,i,n);}
-$('mgbtn').onclick=mgShow;
 // ====== LỊCH SỬ VÁN ĐẤU (lưu trên máy này, theo từng tài khoản) ======
 const HIST_KEY='typhu_hist',HIST_MAX=60;
 function histGet(){try{const h=JSON.parse(localStorage.getItem(HIST_KEY)||'[]');return Array.isArray(h)?h:[]}catch(e){return[]}}
