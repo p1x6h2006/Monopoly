@@ -441,6 +441,13 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 .nm .sh{display:none}
 @media (max-height:600px) and (orientation:landscape),(orientation:portrait){#center.many #head,#center.many #tip,#center.many #dice{display:none}#center.many #acts{max-height:calc(var(--bs)*.55)}}
 @media (orientation:portrait) and (max-width:600px){.c{font-size:max(8px,calc(var(--bs)*.0195))}.nm .l{display:none}.nm .sh{display:inline}.c.t-go .ic,.c.t-jail .ic,.c.t-free .ic,.c.t-gj .ic,.c.t-fest .ic{font-size:1.35em}}
+
+/* điện thoại: dải màu nhóm trải kín cả ô đất, tên nằm trên nền màu (chủ sở hữu vẫn thấy qua viền trong màu quân cờ) */
+@media (orientation:portrait),(max-height:600px) and (orientation:landscape){
+  .c.t-p{background:var(--g)!important}
+  .c.t-p .bar{background:transparent!important;border:0;box-shadow:none;height:auto;min-height:0;flex:1}
+  .c.t-p .nm{background:none;box-shadow:none}
+}
 #btns{flex-wrap:wrap}.tc .mb{min-height:26px;padding:.1em .5em;font-size:11px;margin:1px}
 button.b-mg,.mb[data-a="m"]{background:linear-gradient(#d9534f,#a82f2b);color:#fff;box-shadow:0 2px 0 #6e1a17}
 button.b-un,.mb[data-a="r"]{background:linear-gradient(#3d8fe0,#1f63b0);color:#fff;box-shadow:0 2px 0 #133f73}
@@ -470,6 +477,7 @@ body{touch-action:manipulation}
   body{background:linear-gradient(165deg,#0a2a25,#0d3a33 50%,#06201b)}
   .pawn,.hs{filter:none}
   #dice.ready .die{animation:none}
+  .c::before,.c::after{display:none} /* ánh sáng / vệt sáng theo chuột: 40 ô x lớp hòa trộn, vô ích khi chạm */
 }
 </style>
 </head>
@@ -563,7 +571,7 @@ body{touch-action:manipulation}
   <ul>
     <li>Dừng ở ô đất chưa có chủ (thành phố, ga tàu, điện lực, nước sạch): <b>mua</b> nếu đủ tiền. Bỏ qua hoặc không đủ tiền thì ô đó được <b>đấu giá</b>.</li>
     <li>Dừng ở đất người khác: <b>trả tiền thuê</b> cho chủ. Đất đang thế chấp thì không phải trả.</li>
-    <li><b>Màu nhóm:</b> tên mỗi ô đất nằm ngay trên dải màu nhóm của nó (nâu, xanh ngọc, hồng, tím, xám, vàng, trắng, đen). Các màu này cố ý <b>không trùng</b> màu quân cờ (đỏ, xanh dương, xanh lá, cam) để khỏi nhầm.</li>
+    <li><b>Màu nhóm:</b> tên mỗi ô đất nằm ngay trên dải màu nhóm của nó (nâu, xanh ngọc, hồng, tím, xám, vàng, xanh chanh, đen). Các màu này cố ý <b>không trùng</b> màu quân cờ (đỏ, xanh dương, xanh lá, cam) để khỏi nhầm.</li>
     <li><b>Thành phố:</b> thuê theo bảng riêng từng ô (bấm vào ô để xem). Chủ có <b>đủ nhóm màu</b> thì đất trống thuê gấp đôi.</li>
     <li><b>Ga tàu:</b> thuê $25 / $50 / $100 / $200 tùy chủ có 1 đến 4 ga.</li>
     <li><b>Điện lực, Nước sạch:</b> thuê 4 × số xúc xắc, hoặc 10 × nếu chủ có cả hai.</li>
@@ -572,7 +580,7 @@ body{touch-action:manipulation}
   <h4>🏠 Xây nhà</h4>
   <ul>
     <li>Cần sở hữu <b>cả nhóm màu</b>, không ô nào trong nhóm đang thế chấp, và phải <b>xây đều</b> giữa các ô.</li>
-    <li>Mỗi ô tối đa 5 cấp: 1 đến 4 nhà, cấp 5 là <b>khách sạn 🏨</b>. Giá xây mỗi cấp: $50 (nâu, xanh ngọc), $100 (hồng, tím), $150 (xám, vàng), $200 (trắng, đen).</li>
+    <li>Mỗi ô tối đa 5 cấp: 1 đến 4 nhà, cấp 5 là <b>khách sạn 🏨</b>. Giá xây mỗi cấp: $50 (nâu, xanh ngọc), $100 (hồng, tím), $150 (xám, vàng), $200 (xanh chanh, đen).</li>
     <li>Ví dụ tiền thuê Hà Nội: đất trống $50, 1 nhà $200, 2 nhà $600, 3 nhà $1400, 4 nhà $1700, khách sạn $2000.</li>
     <li>Bán nhà nhận lại <b>một nửa</b> giá xây mỗi cấp, và cũng phải bán đều: chỉ bán được ô đang có nhiều nhà nhất trong nhóm màu (ví dụ nhóm đang có 1-2-1 nhà thì phải bán ô có 2 nhà trước). Có thể bán <b>nhiều cấp một lúc</b> (bấm nút "Bán 2 cấp", "Bán 3 cấp"... trong 🏗️ Tài sản), miễn không phá luật bán đều.</li>
     <li>Số nhà và khách sạn <b>không giới hạn</b>: ngân hàng không bao giờ hết nhà.</li>
@@ -603,7 +611,7 @@ body{touch-action:manipulation}
     <li>Mỗi lượt và mỗi câu hỏi có <b>60 giây</b>. Không tung kịp thì <b>mất lượt</b>. Chơi online mà vắng mặt <b>3 lượt liên tiếp</b> thì bị loại.</li>
     <li>Câu hỏi khác mà hết giờ thì game tự chọn phương án mặc định, thường là bỏ qua hoặc từ chối.</li>
   </ul>
-  <h4>🏗️ Quản lý tài sản</h4>
+  <h4>🏗️ Xây nhà, thế chấp, bán nhà</h4>
   <ul>
     <li>Bấm <b>🏗️ Tài sản</b> bất cứ lúc nào, kể cả lượt người khác hoặc khi đang ở tù, để xây, bán nhà, thế chấp, chuộc đất.</li>
     <li>Không thấy nút <b>Xây</b>? Có thể do: chưa đủ nhóm màu, có ô đang thế chấp, chưa xây đều, hoặc thiếu tiền.</li>
@@ -612,13 +620,13 @@ body{touch-action:manipulation}
   </ul>
   <h4>🤝 Giao dịch</h4>
   <ul>
-    <li>Chỉ làm được ở <b>lượt của bạn</b>: bấm <b>Xây nhà / Thế chấp</b> rồi chọn <b>Giao dịch</b>.</li>
+    <li>Chỉ làm được ở <b>lượt của bạn</b>: chọn <b>🤝 Giao dịch</b> ở bảng lượt của bạn.</li>
     <li>Đổi được đất (kể cả đất đang có nhà), tiền và thẻ Ra tù. Người kia phải <b>đồng ý</b> (máy tự quyết theo giá trị).</li>
     <li>Ô có nhà: nhà đi kèm ô đất sang chủ mới, bạn nhớ cộng thêm tiền để tính giá nhà (có thể chọn tới $3000). Ô đang thế chấp thì người nhận phải trả ngay 10%.</li>
   </ul>
   <h4>🏷️ Rao bán đất</h4>
   <ul>
-    <li>Ở lượt của bạn, bấm <b>Xây nhà / Thế chấp</b> rồi chọn <b>🏷️ Rao bán</b> một ô của bạn và chọn giá. Ô có nhà thì nhà đi kèm ô cho người mua. Ô hiện biểu tượng 🏷️.</li>
+    <li>Ở lượt của bạn, chạm vào một ô đất của bạn trên bàn cờ, bấm <b>🏷️ Rao bán</b> rồi chọn giá. Ô có nhà thì nhà đi kèm ô cho người mua. Ô hiện biểu tượng 🏷️.</li>
     <li>Đến đầu lượt của từng người chơi khác, họ được hỏi <b>mua hay bỏ qua</b> (máy tự quyết theo giá trị). Ai mua trước thì được, tiền chuyển cho chủ đất.</li>
     <li>Tin rao bán <b>không có thời hạn</b>: cứ treo cho đến khi có người mua. Bạn có thể <b>❌ Hủy rao bán</b> bất cứ lúc nào trong lượt của mình.</li>
     <li>Ô đang thế chấp mà bị mua thì người mua phải trả ngay 10%. Đất đổi chủ (giao dịch, phá sản) thì tin rao bán mất hiệu lực.</li>
@@ -669,9 +677,9 @@ const FIREBASE_CONFIG = {apiKey:'AIzaSyBp8C_WgzxzMdIhAqaAmquKqWhpbEDszQY',authDo
 // ====== DỮ LIỆU BÀN CỜ (40 ô) ======
 // [tên, loại, giá, tiền thuê, màu nhóm]
 // 8 nhóm đất. Quân cờ đã dùng ĐỎ, XANH DƯƠNG, XANH LÁ, CAM (xem COLS) nên nhóm đất không dùng các màu đó.
-// Tên biến giữ theo thứ tự giá (rẻ -> đắt) để khỏi sửa chỗ khác: BR=Nâu, LB=Xanh ngọc, PK=Hồng, OR=Tím, RD=Xám, YL=Vàng, GR=Trắng, BL=Đen.
-const BR='#8b5a2b',LB='#19bccf',PK='#f06ab0',OR='#9c3fb5',RD='#8d99a3',YL='#f4d629',GR='#ffffff',BL='#2a2f33';
-const GN={[BR]:'Nâu',[LB]:'Xanh ngọc',[PK]:'Hồng',[OR]:'Tím',[RD]:'Xám',[YL]:'Vàng',[GR]:'Trắng',[BL]:'Đen'};
+// Tên biến giữ theo thứ tự giá (rẻ -> đắt) để khỏi sửa chỗ khác: BR=Nâu, LB=Xanh ngọc, PK=Hồng, OR=Tím, RD=Xám, YL=Vàng, GR=Xanh chanh, BL=Đen.
+const BR='#8b5a2b',LB='#19bccf',PK='#f06ab0',OR='#9c3fb5',RD='#8d99a3',YL='#f4d629',GR='#b8e32b',BL='#2a2f33';
+const GN={[BR]:'Nâu',[LB]:'Xanh ngọc',[PK]:'Hồng',[OR]:'Tím',[RD]:'Xám',[YL]:'Vàng',[GR]:'Xanh chanh',[BL]:'Đen'};
 const fgOf=c=>{const n=parseInt(c.slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000>135?'#13211d':'#fff'}; // chữ đen hay trắng cho dễ đọc trên màu nền
 const S=[
 ["XUẤT PHÁT","go"],["Cà Mau","p",60,2,BR],["Khí vận","ch"],["Bạc Liêu","p",60,4,BR],["Thuế thu nhập","tax",200],
@@ -1081,7 +1089,7 @@ function waitRoll(p){const g=G;return new Promise(res=>{let out=false;cdStart();
     const msg=`${p.name} hết giờ, mất lượt`;$('msg').textContent=msg;
     if(ROOM){ASK={id:++AID,uid:'',msg,btns:[]};sync(true);}
     res(false);},TURN_SEC*1000);
-  (async()=>{for(;;){const c=await ask(`Lượt của ${p.name}`,['🎲 Tung xúc xắc','🏗️ Xây nhà / Thế chấp',...(p.jail>0&&p.money>=50?['💰 Nộp $50 ra tù']:[])],p);
+  (async()=>{for(;;){const c=await ask(`Lượt của ${p.name}`,['🎲 Tung xúc xắc','🤝 Giao dịch',...(p.jail>0&&p.money>=50?['💰 Nộp $50 ra tù']:[])],p);
       if(out)return;
       if(!p.alive){out=true;clearTimeout(tm);cdStop();res(false);return;}
       if(c===1){await bank(p);if(out)return;}
@@ -1422,7 +1430,7 @@ function ask0(msg,btns,p,bus){
 function localAsk(msg,btns,bus){snd(/^Lượt của/.test(msg)?'turn':'ask');$('dice').classList.toggle('ready',/^Lượt của/.test(msg));
   $('msg').textContent=msg;const a=$('acts');a.innerHTML='';$('center').classList.toggle('many',btns.length>4);
   return new Promise(res=>{if(bus)busOn(k=>{a.innerHTML='';res(k+1)});btns.forEach((t,i)=>{const e=document.createElement('button');e.textContent=t;if(/^Thế chấp /.test(t))e.className='b-mg';else if(/^Chuộc /.test(t))e.className='b-un';
-    e.onclick=()=>{busOff();a.innerHTML='';$('dice').classList.remove('ready');res(i)};a.appendChild(e);if(i===0)e.focus();})});
+    e.onclick=()=>{busOff();a.innerHTML='';$('dice').classList.remove('ready');res(i)};a.appendChild(e);if(i===0&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))e.focus();})}); // đang gõ chat thì không giật focus, tránh gõ nhầm/Space bấm trúng nút
 }
 
 // ====== XÚC XẮC 3D ======
@@ -1521,8 +1529,9 @@ const canMg=(p,i)=>G.own[i]===G.P.indexOf(p)&&!G.mg[i]&&!hasHouse(i);
 // ====== RAO BÁN: chủ đất tự đặt giá, người khác được hỏi mua ở lượt của họ; hết 1 vòng không ai mua thì gỡ ======
 const saleOf=i=>{const l=G.sl&&G.sl[i];return l&&G.own[i]===l.s&&G.P[l.s]&&G.P[l.s].alive&&['p','rail','util'].includes(S[i][1])?l:null;};
 const propVal=i=>S[i][2]+(G.lv[i]||0)*upCost(i);
+const salePrices=i=>{const V=propVal(i);return[...new Set([.5,.75,1,1.25,1.5,2,3].map(m=>Math.round(V*m/10)*10))].filter(v=>v>0);};
 async function listSale(p,i){
-  const V=propVal(i),pr=[...new Set([.5,.75,1,1.25,1.5,2,3].map(m=>Math.round(V*m/10)*10))].filter(v=>v>0);
+  const V=propVal(i),pr=salePrices(i);
   const c=await ask(`Rao bán ${S[i][0]}${G.lv[i]?` (kèm ${lvName(G.lv[i])})`:''}: chọn giá (giá trị $${V})`,[...pr.map(v=>`$${v}`),'Hủy'],p,pr.length);
   if(c>=pr.length||!p.alive)return;
   G.sl=G.sl||Array(40).fill(0);G.sl[i]={pr:pr[c],s:G.P.indexOf(p),n:0};
@@ -1541,20 +1550,8 @@ async function offerSales(p){const me=G.P.indexOf(p);
 function expireSales(p){const pi=G.P.indexOf(p);if(!G.sl)return;
   /* rao bán vĩnh viễn: không tự hết hạn, chỉ mất khi chủ hủy, có người mua hoặc đất đổi chủ */}
 function markSales(p){const pi=G.P.indexOf(p);if(G.sl)G.sl.forEach(l=>{if(l&&l.s===pi)l.n=1;});}
-async function bank(p){
-  while(true){
-    const B=S.map((s,i)=>canBuild(p,i)&&p.money>=upCost(i)?{i,t:`Xây ${s[0]} (${lvName(G.lv[i]+1)}) −$${upCost(i)}`,f:build}:null).filter(Boolean);
-    const H=S.flatMap((s,i)=>Array.from({length:maxSell(p,i)},(_,k)=>({i,t:`Bán ${k?k+1+' cấp':'nhà'} ${s[0]} +$${sellVal(i)*(k+1)}`,f:(q,j)=>sellN(q,j,k+1)})));
-    const M=S.map((s,i)=>canMg(p,i)?{i,t:`Thế chấp ${s[0]} +$${mgVal(i)}`,f:mortgage}:G.own[i]===G.P.indexOf(p)&&G.mg[i]&&p.money>=unCost(i)?{i,t:`Chuộc ${s[0]} −$${unCost(i)}`,f:redeem}:null).filter(Boolean);
-    const me=G.P.indexOf(p);
-    const R=S.map((s,i)=>G.own[i]===me&&['p','rail','util'].includes(s[1])&&!saleOf(i)?{i,t:`🏷️ Rao bán ${s[0]}`,f:listSale}:null).filter(Boolean);
-    const C=S.map((s,i)=>{const l=saleOf(i);return l&&l.s===me?{i,t:`❌ Hủy rao bán ${s[0]} ($${l.pr})`,f:cancelSale}:null;}).filter(Boolean);
-    const L=[...B,...H,...M,...R,...C,{i:-1,t:'🤝 Giao dịch',f:trade}];
-    const c=await ask(`${p.name} có $${p.money}`,['Xong',...L.map(x=>x.t)],p,0);
-    if(!c||!L[c-1])return;
-    await L[c-1].f(p,L[c-1].i);
-  }
-}
+// Xây / Bán nhà / Thế chấp / Rao bán nằm ở bảng thông tin ô đất (chạm vào ô của bạn); menu này chỉ còn Giao dịch
+async function bank(p){await trade(p);}
 async function auction(i,from){
   const s=S[i],n=G.P.length;let bid=0,win=-1;const out=new Set(),ord=[];
   for(let k=1;k<=n;k++){const j=(from+k)%n;if(G.P[j].alive)ord.push(j);}
@@ -1662,24 +1659,31 @@ function draw(n){const D=DECKS[n];if(!DK[n]||!DK[n].length){DK[n]=D.map((c,i)=>i
 // ====== HIỂN THỊ THẺ ======
 let cvT;
 let MGOPEN=0,DEEDI=-1;
-function showCv(html,ms){MGOPEN=0;DEEDI=-1;const v=$('cv');clearTimeout(cvT);v.innerHTML=`<div class="tc">${html}<button data-x="1">Đóng</button></div>`;v.classList.remove('hide');
+let SELLPICK=-1;
+function showCv(html,ms,key){MGOPEN=0;DEEDI=-1;const v=$('cv'),old=v.querySelector('.tc'),keep=key&&v._k===key&&!v.classList.contains('hide')&&old?old.scrollTop:0;v._k=key||'';clearTimeout(cvT);v.innerHTML=`<div class="tc">${html}<button data-x="1">Đóng</button></div>`;v.classList.remove('hide');
+  if(keep){const t=v.querySelector('.tc');if(t)t.scrollTop=keep;}
   if(ms)cvT=setTimeout(()=>v.classList.add('hide'),ms);}
-$('cv').onclick=e=>{const d=e.target.dataset;if(d.k)askKick(e.target);else if(d.a)mgAct(d.a,+d.i,+d.n||1);else if(d.d)deed(+d.d);else if(d.x||e.target===$('cv')){MGOPEN=0;DEEDI=-1;clearTimeout(cvT);$('cv').classList.add('hide');}};
+$('cv').onclick=e=>{const d=e.target.dataset;if(d.k)askKick(e.target);else if(d.a==='lp'){SELLPICK=+d.i;deed(+d.i);}else if(d.a==='lx'){SELLPICK=-1;deed(+d.i);}else if(d.a==='ln'){SELLPICK=-1;mgAct('l',+d.i,+d.n);}else if(d.a)mgAct(d.a,+d.i,+d.n||1);else if(d.d){SELLPICK=-1;deed(+d.d);}else if(d.x||e.target===$('cv')){SELLPICK=-1;MGOPEN=0;DEEDI=-1;clearTimeout(cvT);$('cv').classList.add('hide');}};
 // Nút Xây / Bán / Thế chấp ngay trên thẻ ô đất (chỉ hiện với ô của chính bạn), kèm lý do nếu chưa bán được
 function deedActs(i){const s=S[i],mi=myIdx(),p=G.P[mi];
   if(!p||!p.alive||G.own[i]!==mi)return'';
-  let h=(canBuild(p,i)&&p.money>=upCost(i)?`<button class="mb" data-a="b" data-i="${i}">Xây −$${upCost(i)}</button>`:'')
+  const myT=G.P[G.t]===p,sl=saleOf(i);let h=(canBuild(p,i)&&p.money>=upCost(i)?`<button class="mb" data-a="b" data-i="${i}">Xây −$${upCost(i)}</button>`:'')
     +Array.from({length:maxSell(p,i)},(_,k)=>`<button class="mb" data-a="s" data-i="${i}" data-n="${k+1}">Bán ${k?k+1+' cấp':'nhà'} +$${sellVal(i)*(k+1)}</button>`).join('')
     +(canMg(p,i)?`<button class="mb" data-a="m" data-i="${i}">Thế chấp +$${mgVal(i)}</button>`:G.mg[i]&&p.money>=unCost(i)?`<button class="mb" data-a="r" data-i="${i}">Chuộc −$${unCost(i)}</button>`:'');
+  if(!G.mg[i]){
+    if(sl)h+=myT?`<button class="mb" data-a="c" data-i="${i}">❌ Hủy rao bán ($${sl.pr})</button>`:'';
+    else if(myT&&SELLPICK===i)h+=`<div style="width:100%;margin-top:6px"><b style="font-size:12px">Chọn giá rao bán:</b><br>${salePrices(i).map(v=>`<button class="mb" data-a="ln" data-i="${i}" data-n="${v}">$${v}</button>`).join('')}<button class="mb" data-a="lx" data-i="${i}">Hủy</button></div>`;
+    else if(myT)h+=`<button class="mb" data-a="lp" data-i="${i}">🏷️ Rao bán</button>`;
+    if(!myT)h+=`<p style="margin:6px 0 0;font-size:12px;opacity:.75;width:100%">Rao bán chỉ làm được ở lượt của bạn.</p>`;}
   if(s[1]==='p'&&G.lv[i]>0&&!maxSell(p,i)){const hi=group(i).filter(j=>G.lv[j]>G.lv[i]).map(j=>S[j][0]);
     if(hi.length)h+=`<p style="margin:6px 0 0;font-size:12px;color:#a82f2b">Chưa bán được nhà ở đây vì phải bán đều: hãy bán bớt nhà ở <b>${esc(hi.join(', '))}</b> trước.</p>`;}
-  return h?`<div style="margin:8px 0 2px">${h}</div>`:'';}
+  return h?`<div class="dacts" style="margin:0 0 8px">${h}</div>`:'';}
 function deed(i,ms){const s=S[i];if(!['p','rail','util'].includes(s[1]))return;
   const o=G.own[i],r=s[1]==='p'?[['Đất trống','$'+s[3]],['Đủ nhóm màu','$'+s[3]*2],...[1,2,3,4,5].map(n=>[n<5?n+' nhà':'Khách sạn','$'+RT[i][n]]),['Giá xây mỗi cấp','$'+upCost(i)]]
    :s[1]==='rail'?[1,2,3,4].map(n=>[n+' ga','$'+25*2**(n-1)]):[['1 công ty','4 × xúc xắc'],['2 công ty','10 × xúc xắc']];
   r.unshift(['Giá mua','$'+s[2]]);if(s[1]==='p')r.splice(1,0,['Nhóm màu',GN[s[4]]]);r.push(['Thế chấp','$'+mgVal(i)],['Chuộc lại','$'+unCost(i)],...(saleOf(i)?[['Rao bán','🏷️ $'+saleOf(i).pr]]:[]),['Tình trạng',G.mg[i]?`Đang thế chấp (còn ${mgLeft(i)} lượt)`:'Bình thường'],...(festOn(i)?[['Lễ hội','🎉 Thuê ×2']]:[]),['Chủ sở hữu',o>=0?esc(G.P[o].name):'Chưa có']);
   const act=deedActs(i);
-  showCv(`<h3 style="background:${s[4]||'#13211d'};color:${s[4]?fgOf(s[4]):'#fff'};box-shadow:inset 0 0 0 1px #0003">${esc(s[0])}</h3><dl>${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>${act}`,ms);if(act)DEEDI=i;}
+  showCv(`<h3 style="background:${s[4]||'#13211d'};color:${s[4]?fgOf(s[4]):'#fff'};box-shadow:inset 0 0 0 1px #0003">${esc(s[0])}</h3>${act}<dl>${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`,ms,'d'+i);if(act)DEEDI=i;}
 function cardPop(t){
   const m=t.match(/bốc thẻ (Khí vận|Cơ hội): (.*)$/);
   if(m)return; // thẻ Khí vận / Cơ hội chỉ lật bằng hiệu ứng bay lên, không hiện bảng
@@ -1793,9 +1797,9 @@ async function land(p,d,opt){if(opt&&opt.u10)d=(1+Math.random()*6|0)+(1+Math.ran
     if(o<0){
       let buy=false;
       if(p.bot)buy=p.money-s[2]>=150;
-      else for(;;){const can=p.money>=s[2],bt=[...(can?['Mua']:[]),'Bỏ qua (đấu giá)','🏗️ Quản lý tài sản'];
+      else for(;;){const can=p.money>=s[2],bt=[...(can?['Mua']:[]),'Bỏ qua (đấu giá)','🤝 Giao dịch'];
         const c=await ask(`${can?'Mua':'Không đủ tiền mua'} ${s[0]} giá $${s[2]}?`,bt,p,can?1:0);
-        if(bt[c]==='Mua'){buy=true;break;} if(bt[c]==='🏗️ Quản lý tài sản'){await bank(p);continue;} break;}
+        if(bt[c]==='Mua'){buy=true;break;} if(bt[c]==='🤝 Giao dịch'){await bank(p);continue;} break;}
       if(buy&&p.alive){p.money-=s[2];G.own[p.pos]=me;log(`${p.name} mua ${s[0]} ($${s[2]})`);}
       else await auction(p.pos,me);
     }else if(o!==me&&G.mg[p.pos]){log(`${s[0]} đang thế chấp, ${p.name} không phải trả tiền thuê`);
@@ -1884,8 +1888,14 @@ function mgShow(){const mi=G?myIdx():-1,p=G&&G.P[mi];if(!p||!p.alive){MGOPEN=0;r
     +(canBuild(p,i)&&p.money>=upCost(i)?`<button class="mb" data-a="b" data-i="${i}">Xây −$${upCost(i)}</button>`:'')
     +Array.from({length:maxSell(p,i)},(_,k)=>`<button class="mb" data-a="s" data-i="${i}" data-n="${k+1}">Bán ${k?k+1+' cấp':'nhà'} +$${sellVal(i)*(k+1)}</button>`).join('')
     +(canMg(p,i)?`<button class="mb" data-a="m" data-i="${i}">Thế chấp +$${mgVal(i)}</button>`:G.mg[i]&&p.money>=unCost(i)?`<button class="mb" data-a="r" data-i="${i}">Chuộc −$${unCost(i)}</button>`:'')+'</div>').join('');
-  showCv(`<h3>🏗️ Tài sản · $${p.money}</h3>${rows||'<p>Chưa có đất</p>'}`);MGOPEN=1;}
-function doAct(p,a,i,n){const f={b:build,s:(q,j)=>sellN(q,j,n||1),m:mortgage,r:redeem}[a];if(f)f(p,i);}
+  showCv(`<h3>🏗️ Tài sản · $${p.money}</h3>${rows||'<p>Chưa có đất</p>'}`,0,'mg');MGOPEN=1;}
+function doAct(p,a,i,n){
+  if(a==='l'||a==='c'){const q=G.P.indexOf(p);if(G.P[G.t]!==p||G.own[i]!==q||!p.alive)return;
+    if(a==='c'){if(saleOf(i))cancelSale(p,i);return;}
+    if(G.mg[i]||saleOf(i)||!['p','rail','util'].includes(S[i][1])||!salePrices(i).includes(n))return;
+    G.sl=G.sl||Array(40).fill(0);G.sl[i]={pr:n,s:q,n:0};
+    log(`🏷️ ${p.name} rao bán ${S[i][0]} giá $${n}${G.lv[i]?` (kèm ${lvName(G.lv[i])})`:''}`);render();return;}
+  const f={b:build,s:(q,j)=>sellN(q,j,n||1),m:mortgage,r:redeem}[a];if(f)f(p,i);}
 function mgAct(a,i,n){if(ROOM&&!ROOM.host){ROOM.ref.update({acts:FV().arrayUnion({id:Date.now()+'.'+Math.random(),u:fb.uid,a,i,n:n||1})}).catch(()=>{});return;}
   doAct(G.P[myIdx()],a,i,n);}
 $('mgbtn').onclick=mgShow;
