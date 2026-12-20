@@ -871,7 +871,12 @@ function setUser(u){user=u;
   try{localStorage.setItem('typhu_user',JSON.stringify(u))}catch(e){}
   $('gbtn').classList.add('hide');$('guest').classList.add('hide');$('setup').classList.remove('hide');
   const e=eff(u);$('uname').textContent=e.name;$('ava').innerHTML=avHTML(e);updOnline();
-  const s=stats()[u.id]||{w:0,g:0};$('stat').textContent=`Thành tích: thắng ${s.w} / ${s.g} ván`;}
+  updStat();}
+function updStat(){const s=(user&&stats()[user.id])||{w:0,g:0};$('stat').textContent=`Thành tích: thắng ${s.w} / ${s.g} ván`;}
+// ván online: tính 1 lần cho mỗi ván (theo gid) khi ván kết thúc, nếu mình là người chơi trong ván
+function countOnline(d){if(!user||!G||!G.P.some(p=>p.uid===fb.uid))return;const all=stats(),s=all[user.id]=all[user.id]||{w:0,g:0},k=ROOM.gid||d.gid;
+  s.done=s.done||[];if(k&&s.done.includes(k))return;if(k){s.done.push(k);if(s.done.length>50)s.done.shift();}
+  s.g++;if(d.winnerUid===fb.uid)s.w++;try{localStorage.setItem('typhu_stats',JSON.stringify(all))}catch(e){}updStat();}
 function signOut(){if(ROOM)leaveRoom();if(FB_OK)firebase.auth().signOut();user=null;try{localStorage.removeItem('typhu_user')}catch(e){}
   if(window.google&&google.accounts)google.accounts.id.disableAutoSelect();
   $('setup').classList.add('hide');$('gbtn').classList.remove('hide');$('guest').classList.remove('hide');}
@@ -969,7 +974,7 @@ $('rstart').onclick=async()=>{const d={...ROOM.data};d.players=d.players.filter(
   await ROOM.ref.update({hostSeen:FV().serverTimestamp(),players:d.players,state:'playing',gid,chat:[],startMoney:sm,resp:null,acts:[],left:[],dice:null,ask:null,bus:null,logs:LOGS,winner:'',game:gameData()});
   play();};
 const mk=d=>({P:d.players.map((p,i)=>({...p,col:COLS[i],bot:false,money:d.game.P[i].m,pos:d.game.P[i].x,jail:d.game.P[i].j,alive:d.game.P[i].a,free:d.game.P[i].f||0})),own:d.game.own,lv:d.game.lv||Array(40).fill(0),mg:d.game.mg||Array(40).fill(0),fest:d.game.fe||Array(40).fill(0),sl:d.game.sl||Array(40).fill(0),t:d.game.t});
-function showOver(d){if(G&&ROOM)saveHist(histEntry(G.P.findIndex(p=>p.uid===d.winnerUid),d.winner||''));snd('win');$('ovt').textContent=d.winnerUid===fb.uid?'🏆 Bạn là tỷ phú!':'Ván đã kết thúc';$('ovp').textContent=d.winner||'';
+function showOver(d){if(G&&ROOM)countOnline(d);if(G&&ROOM)saveHist(histEntry(G.P.findIndex(p=>p.uid===d.winnerUid),d.winner||''));snd('win');$('ovt').textContent=d.winnerUid===fb.uid?'🏆 Bạn là tỷ phú!':'Ván đã kết thúc';$('ovp').textContent=d.winner||'';
   $('again').textContent='Thoát phòng';$('stay').classList.remove('hide');$('over').classList.remove('hide');}
 function onRoom(d){
   if(!ROOM||ROOM.leaving)return;
@@ -1477,7 +1482,6 @@ function newGame(nb){const sm=clampSM($('smoney').value);
   G={P,own:Array(40).fill(-1),lv:Array(40).fill(0),mg:Array(40).fill(0),fest:Array(40).fill(0),sl:Array(40).fill(0),t:0};
   $('login').classList.add('hide');$('game').classList.remove('hide');
   DK={};HELD={};_plH='';LOGS=[];ASK=null;DICE=null;BUSFX=null;$('stay').classList.add('hide');$('again').textContent='Về màn hình chính';$('log').innerHTML='';buildBoard();initDice();render();log(`Mỗi người có $${sm}. Chúc bạn may mắn!`);firstPlayer();
-  const s=stats();const k=user.id;s[k]=s[k]||{w:0,g:0};s[k].g++;try{localStorage.setItem('typhu_stats',JSON.stringify(s))}catch(e){}
   play();
 }
 const cnt=(o,t)=>S.filter((x,j)=>x[1]===t&&G.own[j]===o).length;
@@ -1873,8 +1877,6 @@ async function play(){
   const wn=winner(),w=wn?wn.p:G.P.find(p=>p.alive),why=` vì ${wn?wn.why:'là người cuối cùng chưa phá sản'}`;
   if(wn)log(`🏆 ${w.name} ${wn.why} và chiến thắng!`);
   render();if(ROOM){sync(true);ROOM.ref.update({state:'ended',winner:`${w.name} thắng${why} với $${w.money}`,winnerUid:w.uid||''});return;}
-  if(!w.bot){const s=stats();s[user.id].w++;try{localStorage.setItem('typhu_stats',JSON.stringify(s))}catch(e){}}
-  saveHist(histEntry(G.P.indexOf(w),`${w.name} thắng${why} với $${w.money}`));
   snd('win');
   $('ovt').textContent=w.bot?'Bạn đã phá sản':'🏆 Bạn là tỷ phú!';
   $('ovp').textContent=`${w.name} thắng${why} với $${w.money} và ${G.own.filter(o=>o===G.P.indexOf(w)).length} ô đất.`;
@@ -1904,10 +1906,10 @@ function histGet(){try{const h=JSON.parse(localStorage.getItem(HIST_KEY)||'[]');
 function histEntry(wi,s){return{u:user?user.id:'',g:ROOM?ROOM.gid:0,on:ROOM?1:0,t:Date.now(),w:wi,s:String(s||''),P:G.P.map(p=>({n:p.name,b:p.bot?1:0,a:p.alive?1:0}))};}
 function saveHist(e){if(!e||!e.u)return;const h=histGet();if(e.g&&h.some(x=>x.u===e.u&&x.g===e.g))return;
   h.unshift(e);if(h.length>HIST_MAX)h.length=HIST_MAX;try{localStorage.setItem(HIST_KEY,JSON.stringify(h))}catch(x){}}
-function histShow(){const L=histGet().filter(e=>user&&e.u===user.id);
+function histShow(){const L=histGet().filter(e=>user&&e.u===user.id&&e.on);
   $('hlist').innerHTML=L.length?L.map(e=>{
     const d=new Date(e.t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-    return `<div class="hi"><small>${esc(d)} · ${e.on?'chơi online':'chơi với máy'}</small>`
+    return `<div class="hi"><small>${esc(d)} · chơi online</small>`
       +`<div>🏆 <b>${esc(e.s)}</b></div>`
       +`<div>Người chơi: ${e.P.map((p,i)=>`${esc(p.n)}${p.b?' 🤖':''}${i===e.w?' 🏆':''}${p.a?'':' 💥'}`).join(', ')}</div></div>`;}).join('')
     :'<p style="text-align:center">Chưa có ván nào được ghi lại.</p>';
