@@ -577,7 +577,7 @@ body{touch-action:manipulation}
 
 <div id="rules" class="hide"><div class="rc">
   <h2>📖 Luật chơi Cờ Tỷ Phú</h2>
-  <p style="margin:0;text-align:center">Người cuối cùng chưa phá sản là <b>tỷ phú</b> và chiến thắng. Ai <b>sở hữu cả 4 ga tàu</b> hoặc <b>3 nhóm đất cùng màu</b> (đủ cả nhóm) thì thắng ngay, không cần chờ ai phá sản. Nếu có từ hai người cùng đủ điều kiện thắng một lúc thì người có <b>nhiều tiền mặt hơn</b> thắng. Chơi 2 đến 4 người (bạn cùng 1 đến 3 máy, hoặc chơi online). Mỗi người bắt đầu với <b>$1500</b>, quân cờ đi theo chiều kim đồng hồ.</p>
+  <p style="margin:0;text-align:center">Người cuối cùng chưa phá sản là <b>tỷ phú</b> và chiến thắng. Ai <b>sở hữu cả 4 ga tàu</b> hoặc <b>3 nhóm đất cùng màu</b> (đủ cả nhóm) thì thắng ngay, không cần chờ ai phá sản. Riêng <b>ván 2 người có tiền khởi điểm từ $2500</b> thì cần <b>4 nhóm đất cùng màu</b>. Nếu có từ hai người cùng đủ điều kiện thắng một lúc thì người có <b>nhiều tiền mặt hơn</b> thắng. Chơi 2 đến 4 người (bạn cùng 1 đến 3 máy, hoặc chơi online). Mỗi người bắt đầu với <b>$1500</b>, quân cờ đi theo chiều kim đồng hồ.</p>
 
   <h3>PHẦN 1. LUẬT CƠ BẢN</h3>
   <h4>🎲 Một lượt chơi</h4>
@@ -1020,7 +1020,7 @@ function drawRoom(d){$('rid').textContent=ROOM.id;
   $('rstart').textContent=d.state==='ended'?'▶ Ván mới':'▶ Bắt đầu ván';
   $('rmsg').textContent=ROOM.host?(d.players.length<2?'Cần ít nhất 2 người để bắt đầu.':'Sẵn sàng!'):'Đang chờ chủ phòng bắt đầu…';renderFriends();}
 function showGameUI(){['login','online','over'].forEach(i=>$(i).classList.add('hide'));$('game').classList.remove('hide');}
-const gameData=()=>({P:G.P.map(p=>({m:p.money,x:p.pos,j:p.jail,a:p.alive,f:p.free||0})),own:G.own,lv:G.lv,mg:G.mg,fe:G.fest,sl:G.sl||Array(40).fill(0),t:G.t});
+const gameData=()=>({P:G.P.map(p=>({m:p.money,x:p.pos,j:p.jail,a:p.alive,f:p.free||0})),own:G.own,lv:G.lv,mg:G.mg,fe:G.fest,sl:G.sl||Array(40).fill(0),t:G.t,sm:G.sm||0});
 function sync(now){
   if(!ROOM||!ROOM.host||!G||!ROOM.data||ROOM.data.state!=='playing')return;
   clearTimeout(stT);const go=()=>ROOM&&ROOM.ref.update({game:gameData(),logs:LOGS,dice:DICE,ask:ASK,bus:BUSFX}).catch(()=>{});
@@ -1028,12 +1028,12 @@ function sync(now){
 $('rstart').onclick=async()=>{const d={...ROOM.data};d.players=d.players.filter(p=>!(d.left||[]).includes(p.uid));
   if(!ROOM.host)return;if(d.players.length<2)return note('Cần ít nhất 2 người còn trong phòng.');ROOM.data.players=d.players;
   const gid=Date.now(),sm=clampSM($('rm').value);
-  G={P:d.players.map((p,i)=>({...p,col:COLS[i],bot:false,money:sm,pos:0,jail:0,alive:true})),own:Array(40).fill(-1),lv:Array(40).fill(0),mg:Array(40).fill(0),fest:Array(40).fill(0),sl:Array(40).fill(0),t:0};
+  G={P:d.players.map((p,i)=>({...p,col:COLS[i],bot:false,money:sm,pos:0,jail:0,alive:true})),own:Array(40).fill(-1),lv:Array(40).fill(0),mg:Array(40).fill(0),fest:Array(40).fill(0),sl:Array(40).fill(0),t:0,sm};
   DK={};HELD={};LOGS=[];ASK=null;DICE=null;BUSFX=null;WAIT=null;ROOM.data.state='playing';ROOM.gid=gid;
-  showGameUI();buildBoard();initDice();log(`Mỗi người có $${sm}. Chúc may mắn!`);firstPlayer();render();
+  showGameUI();buildBoard();initDice();log(`Mỗi người có $${sm}. Chúc may mắn!`);if(needColors()===4)log('Ván này cần <b>4 nhóm màu</b> để thắng.');firstPlayer();render();
   await ROOM.ref.update({hostSeen:FV().serverTimestamp(),players:d.players,state:'playing',gid,chat:[],startMoney:sm,resp:null,acts:[],left:[],dice:null,ask:null,bus:null,logs:LOGS,winner:'',game:gameData()});
   play();};
-const mk=d=>({P:d.players.map((p,i)=>({...p,col:COLS[i],bot:false,money:d.game.P[i].m,pos:d.game.P[i].x,jail:d.game.P[i].j,alive:d.game.P[i].a,free:d.game.P[i].f||0})),own:d.game.own,lv:d.game.lv||Array(40).fill(0),mg:d.game.mg||Array(40).fill(0),fest:d.game.fe||Array(40).fill(0),sl:d.game.sl||Array(40).fill(0),t:d.game.t});
+const mk=d=>({P:d.players.map((p,i)=>({...p,col:COLS[i],bot:false,money:d.game.P[i].m,pos:d.game.P[i].x,jail:d.game.P[i].j,alive:d.game.P[i].a,free:d.game.P[i].f||0})),own:d.game.own,lv:d.game.lv||Array(40).fill(0),mg:d.game.mg||Array(40).fill(0),fest:d.game.fe||Array(40).fill(0),sl:d.game.sl||Array(40).fill(0),t:d.game.t,sm:d.game.sm||d.startMoney||0});
 function showOver(d){if(G&&ROOM)countOnline(d);if(G&&ROOM)saveHist(histEntry(G.P.findIndex(p=>p.uid===d.winnerUid),d.winner||''));snd('win');$('ovt').textContent=d.winnerUid===fb.uid?'🏆 Bạn là tỷ phú!':'Ván đã kết thúc';$('ovp').textContent=d.winner||'';
   $('again').textContent='Thoát phòng';$('stay').classList.remove('hide');$('over').classList.remove('hide');}
 function onRoom(d){
@@ -1564,9 +1564,9 @@ function newGame(nb){const sm=clampSM($('smoney').value);
   const me=eff(user);const P=[{name:me.name,pic:me.pic,em:me.em,bot:false}];
   for(let i=0;i<nb;i++)P.push({name:'Máy '+(i+1),pic:'',em:BOTEM[i],bot:true});
   P.forEach((p,i)=>Object.assign(p,{col:COLS[i],money:sm,pos:0,jail:0,alive:true}));
-  G={P,own:Array(40).fill(-1),lv:Array(40).fill(0),mg:Array(40).fill(0),fest:Array(40).fill(0),sl:Array(40).fill(0),t:0};
+  G={P,own:Array(40).fill(-1),lv:Array(40).fill(0),mg:Array(40).fill(0),fest:Array(40).fill(0),sl:Array(40).fill(0),t:0,sm};
   $('login').classList.add('hide');$('game').classList.remove('hide');
-  DK={};HELD={};_plH='';LOGS=[];ASK=null;DICE=null;BUSFX=null;$('stay').classList.add('hide');$('again').textContent='Về màn hình chính';$('log').innerHTML='';buildBoard();initDice();render();log(`Mỗi người có $${sm}. Chúc bạn may mắn!`);firstPlayer();
+  DK={};HELD={};_plH='';LOGS=[];ASK=null;DICE=null;BUSFX=null;$('stay').classList.add('hide');$('again').textContent='Về màn hình chính';$('log').innerHTML='';buildBoard();initDice();render();log(`Mỗi người có $${sm}. Chúc bạn may mắn!`);if(needColors()===4)log('Ván này cần <b>4 nhóm màu</b> để thắng.');firstPlayer();
   play();
 }
 const cnt=(o,t)=>S.filter((x,j)=>x[1]===t&&G.own[j]===o).length;
@@ -1942,13 +1942,15 @@ async function turn(p){
     log(`${p.name} tung đôi, được tung thêm`);
   }
 }
-// Thắng ngay: sở hữu cả 4 ga tàu, hoặc sở hữu đủ 3 nhóm đất cùng màu.
+// Thắng ngay: sở hữu cả 4 ga tàu, hoặc đủ số nhóm đất cùng màu theo needColors().
 // Nếu từ 2 người trở lên cùng đủ điều kiện một lúc thì người NHIỀU TIỀN MẶT hơn thắng (bằng tiền thì ai tới lượt trước thắng).
 const WIN_COLORS=[BR,LB,PK,OR,RD,YL,GR,BL];
-function winner(){const n=G.P.length,c=[];
+// Ván 2 người với tiền khởi điểm từ $2500 cần 4 nhóm màu, còn lại cần 3
+const needColors=()=>G.P.length===2&&G.sm>=2500?4:3;
+function winner(){const n=G.P.length,c=[],need=needColors();
   for(let k=0;k<n;k++){const i=(G.t+k)%n,p=G.P[i];if(!p.alive)continue;
     if(S.every((x,j)=>x[1]!=='rail'||G.own[j]===i)){c.push({p,why:'sở hữu cả 4 ga tàu'});continue;}
-    if(WIN_COLORS.filter(col=>S.every((x,j)=>x[4]!==col||G.own[j]===i)).length>=3)c.push({p,why:'sở hữu 3 nhóm đất cùng màu'});}
+    if(WIN_COLORS.filter(col=>S.every((x,j)=>x[4]!==col||G.own[j]===i)).length>=need)c.push({p,why:`sở hữu ${need} nhóm đất cùng màu`});}
   if(!c.length)return null;
   c.sort((a,b)=>b.p.money-a.p.money); // sort ổn định: bằng tiền thì giữ thứ tự lượt
   const w=c[0];
