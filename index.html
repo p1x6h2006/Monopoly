@@ -84,12 +84,12 @@ h1{margin:0 0 4px;font-size:2.3rem;font-weight:800;color:var(--lac)}
 .c.t-gj .ic svg{width:1.05em;height:1.05em;display:block;margin:0 auto}
 .c.t-fest .ic svg{width:1.2em;height:1.08em;display:block;margin:0 auto}
 .c.t-gj{background:#d6dbe0}
-.tk{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;z-index:2;--pw:max(17px,calc(var(--bs)*.045))}
-/* 3-4 quân chung một ô: thu lại và chồng sát hơn để không bị cắt */
-.tk:has(>:nth-child(3)){--pw:max(12px,calc(var(--bs)*.031))}
+.tk{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;z-index:2;--sw:max(11px,calc(var(--bs)*.03));--pw:var(--sw)}
 .pawn{width:var(--pw);height:calc(var(--pw)*1.33);flex:none;overflow:visible;filter:drop-shadow(0 2px 1.5px #000b)}
-.tk>*+*{margin-left:calc(var(--pw)*-.4)}
-@media (orientation:portrait) and (max-width:600px){.tk:has(>:nth-child(3))>*+*{margin-left:calc(var(--pw)*-.62)}}
+.tk>*+*{margin-left:calc(var(--sw)*-.4)}
+/* chỉ quân của người đang xem được phóng to và nằm trên cùng */
+.tk>.mine{--pw:max(17px,calc(var(--bs)*.045));position:relative;z-index:1}
+@media (orientation:portrait) and (max-width:600px){.tk:has(>:nth-child(3))>.mine{--pw:max(14px,calc(var(--bs)*.036))}.tk:has(>:nth-child(3))>*+*{margin-left:calc(var(--sw)*-.65)}}
 .pin{--s:calc(var(--pw)*1.45);width:var(--s);height:var(--s);border-radius:50%;border:max(2px,calc(var(--pw)*.14)) solid var(--pc);background:#fff;box-shadow:0 0 0 1.5px #fff,0 3px 4px #000c;display:grid;place-items:center;overflow:hidden;flex:none;font-size:calc(var(--s)*.62);line-height:1}
 .pin img{width:100%;height:100%;object-fit:cover;display:block}
 .pawn.on,.pin.on{animation:bob .8s ease-in-out infinite}
@@ -1334,7 +1334,8 @@ function render(){sync();if(MGOPEN)mgShow();else if(DEEDI>=0&&!$('cv').classList
     const L=G.lv?G.lv[i]:0;
     const hh=(festOn(i)?'<span class="ht">🎉</span>':'')+(saleOf(i)?'<span class="ht">🏷️</span>':'')+(L>=MAX_LV?'<span class="ht">🏨</span>':'<span class="hh">🏠</span>'.repeat(L));
     const hs=c._hs||(c._hs=c.querySelector('.hs'));if(c._hh!==hh){c._hh=hh;hs.innerHTML=hh;}
-    const tkh=G.P.filter((p,k)=>p.alive&&p.pos===i&&!RIDE.has(k)).map(p=>TOKEN(p,p===G.P[G.t]).replace(/^<(\w+)/,`<$1 data-pi="${G.P.indexOf(p)}"`)).join('');
+    const tkh=G.P.filter((p,k)=>p.alive&&p.pos===i&&!RIDE.has(k)).map(p=>{const k=G.P.indexOf(p);let h=TOKEN(p,p===G.P[G.t]).replace(/^<(\w+)/,`<$1 data-pi="${k}"`);
+      return k===myIdx()?h.replace('class="','class="mine '):h;}).join('');
     const tk=c._tk||(c._tk=c.querySelector('.tk'));if(c._tkh!==tkh){c._tkh=tkh;tk.innerHTML=tkh;}});
   const diff=G.P.map((p,i)=>trackMoney(p,i));
   const plH=G.P.map((p,i)=>{
